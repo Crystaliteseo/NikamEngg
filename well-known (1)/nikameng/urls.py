@@ -79,6 +79,12 @@ urlpatterns = [
     ),
 
     path(
+        'sitemap.xml',
+        views.sitemap_xml,
+        name='sitemap-xml'
+    ),
+
+    path(
         'blog/',
         views.blog,
         name='blog'

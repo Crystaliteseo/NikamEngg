@@ -5,6 +5,7 @@ import re
 import urllib.parse
 import urllib.request
 from pathlib import Path
+from xml.sax.saxutils import escape
 
 from django.conf import settings
 from django.shortcuts import render, redirect
@@ -301,6 +302,118 @@ def _load_published_blogs():
     posts.sort(key=lambda post: post['date'], reverse=True)
 
     return posts
+
+
+# ==========================================================
+# SITEMAP  (https://nikamengineering.com/sitemap.xml)
+# ==========================================================
+# Built fresh from the page list below + data/blog.json, so a
+# new blog post shows up in the sitemap by itself.
+# When you change a page, update its date here.
+# When you change a blog post, update its "modified" date in blog.json.
+
+SITE_URL = 'https://nikamengineering.com'
+
+SITEMAP_PAGES = [
+    # (address, last changed)
+    ('/', '2026-12-14'),
+    ('/oil-ghani-machine/', '2026-12-14'),
+    ('/about-us-oil-extraction-machine/', '2026-12-14'),
+    ('/history-wooden-oil-ghani-machine/', '2026-12-14'),
+    ('/objective/', '2026-12-14'),
+    ('/infrastructure/', '2026-12-14'),
+    ('/why-choose-us/', '2026-12-14'),
+    ('/directors/', '2026-12-14'),
+    ('/certification/', '2026-12-14'),
+    ('/gallery/', '2026-12-14'),
+    ('/youtube/', '2026-12-14'),
+    ('/blog/', None),  # uses the newest blog post date
+    ('/contact/', '2026-12-14'),
+]
+
+
+def _sitemap_blog_entries():
+    """Published blog posts that are not redirected: (url, lastmod)."""
+
+    json_file = Path(settings.BASE_DIR) / 'data' / 'blog.json'
+
+    try:
+        with open(str(json_file), 'r', encoding='utf-8') as file:
+            data = json.load(file)
+    except (IOError, ValueError):
+        logger.exception('Could not read blog.json for the sitemap.')
+        return []
+
+    entries = []
+
+    for item in data.get('blogs', []):
+
+        if not isinstance(item, dict):
+            continue
+
+        slug = str(item.get('slug', '')).strip().lower()
+        seo = item.get('seo') if isinstance(item.get('seo'), dict) else {}
+
+        if (
+            not slug
+            or item.get('status') != 'publish'
+            or slug in REDIRECTED_BLOG_SLUGS
+            or 'noindex' in str(seo.get('robots', '')).lower()
+        ):
+            continue
+
+        # "2026-12-14T00:00:00+05:30" -> "2026-12-14"
+        lastmod = str(item.get('modified') or item.get('date') or '')[:10]
+
+        entries.append(('/' + slug + '/', lastmod))
+
+    # Newest first
+    entries.sort(key=lambda entry: entry[1], reverse=True)
+
+    return entries
+
+
+def sitemap_xml(request):
+
+    blog_entries = _sitemap_blog_entries()
+    newest_blog_date = max(
+        [lastmod for _, lastmod in blog_entries if lastmod] or ['']
+    )
+
+    entries = []
+
+    for path_url, lastmod in SITEMAP_PAGES:
+        if path_url == '/blog/':
+            lastmod = newest_blog_date
+        entries.append((path_url, lastmod))
+
+    entries.extend(blog_entries)
+
+    lines = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    ]
+
+    seen = set()
+
+    for path_url, lastmod in entries:
+
+        if path_url in seen:
+            continue
+        seen.add(path_url)
+
+        lines.append('  <url>')
+        lines.append('    <loc>{}</loc>'.format(escape(SITE_URL + path_url)))
+        if lastmod:
+            lines.append('    <lastmod>{}</lastmod>'.format(escape(lastmod)))
+        lines.append('  </url>')
+
+    lines.append('</urlset>')
+
+    return HttpResponse(
+        '\n'.join(lines) + '\n',
+        content_type='application/xml; charset=utf-8'
+    )
 
 
 def blog(request):
