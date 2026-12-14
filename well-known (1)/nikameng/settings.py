@@ -20,11 +20,26 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/5.0/howto/deployment/checklist/
 
+# Secret values are read from environment variables on the server.
+# Never write real keys or passwords in this file.
+# Set them in hPanel/cPanel -> "Setup Python App" -> Environment variables:
+#   DJANGO_SECRET_KEY, RECAPTCHA_SECRET_KEY, EMAIL_HOST_PASSWORD
+# and (optional) DJANGO_DEBUG=True only on a local computer.
+
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-75)uzma%*u+lota-j1_hvd=^vo9f3slawdst!tg$42hk=stru*'
-RECAPTCHA_SECRET_KEY="6LcQdtUtAAAAALKudOh9GRpm6bzYe4jBKv7RHftC"
+SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', '')
+if not SECRET_KEY:
+    # Keeps the site running if the variable is missing, but logins and
+    # sessions reset on every restart. Set DJANGO_SECRET_KEY on the server.
+    import secrets
+    import warnings
+    SECRET_KEY = secrets.token_urlsafe(50)
+    warnings.warn('DJANGO_SECRET_KEY is not set; using a temporary key.')
+
+RECAPTCHA_SECRET_KEY = os.environ.get('RECAPTCHA_SECRET_KEY', '')
+
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = os.environ.get('DJANGO_DEBUG', 'False').strip().lower() in ('1', 'true', 'yes')
 # ALLOWED_HOSTS = []
 ALLOWED_HOSTS = [
     'nikamengineering.com',
@@ -145,6 +160,6 @@ EMAIL_PORT = 587
 EMAIL_USE_TLS = True
 
 EMAIL_HOST_USER = "ncswebsitedepartment@gmail.com"
-EMAIL_HOST_PASSWORD = "hxgv bgyn tblo sayx"
+EMAIL_HOST_PASSWORD = os.environ.get('EMAIL_HOST_PASSWORD', '')
 
 DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
