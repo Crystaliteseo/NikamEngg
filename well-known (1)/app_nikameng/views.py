@@ -249,8 +249,66 @@ def certification(request):
 # BLOG
 # ==========================================================
 
+# These posts are 301-redirected in .htaccess to the main price page,
+# so the blog list should not link to them.
+REDIRECTED_BLOG_SLUGS = {
+    'wooden-ghani-machine-price',
+    'ghani-machine-price-guide-nikam-engineering',
+}
+
+
+def _load_published_blogs():
+    """Read data/blog.json and return published posts, newest first."""
+
+    json_file = Path(settings.BASE_DIR) / 'data' / 'blog.json'
+
+    try:
+        with open(str(json_file), 'r', encoding='utf-8') as file:
+            data = json.load(file)
+    except (IOError, ValueError):
+        logger.exception('Could not read blog.json for the blog list.')
+        return []
+
+    posts = []
+
+    for item in data.get('blogs', []):
+
+        if not isinstance(item, dict):
+            continue
+
+        slug = str(item.get('slug', '')).strip()
+
+        if (
+            not slug
+            or item.get('status') != 'publish'
+            or slug.lower() in REDIRECTED_BLOG_SLUGS
+        ):
+            continue
+
+        excerpt = str(item.get('excerpt', '')).strip()
+
+        if len(excerpt) > 150:
+            excerpt = excerpt[:150].rsplit(' ', 1)[0] + '...'
+
+        posts.append({
+            'title': item.get('title', ''),
+            'url': '/' + slug + '/',
+            'excerpt': excerpt,
+            'date': str(item.get('date', '')),
+        })
+
+    # ISO dates sort correctly as text
+    posts.sort(key=lambda post: post['date'], reverse=True)
+
+    return posts
+
+
 def blog(request):
-    return render(request, 'blog.html')
+    return render(
+        request,
+        'blog.html',
+        {'posts': _load_published_blogs()}
+    )
 
 
 # ==========================================================

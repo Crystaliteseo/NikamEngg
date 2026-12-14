@@ -4,6 +4,72 @@
 
 {% block extra_css %}
 
+<!-- LocalBusiness schema (business name card for Google) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "@id": "https://nikamengineering.com/#business",
+  "name": "Nikam Engineering Solutions",
+  "description": "Manufacturer of wooden oil ghani, kachi ghani and wood press cold press oil machines in Nashik, Maharashtra.",
+  "url": "https://nikamengineering.com/",
+  "logo": "https://nikamengineering.com/static/images/nikamlogo.webp",
+  "image": "https://nikamengineering.com/static/images/nikamlogo.webp",
+  "telephone": "+91-9090273434",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Plot No. 18/P/1, Behind SBI Satpur Branch, Sakal Circle, MIDC Satpur",
+    "addressLocality": "Nashik",
+    "addressRegion": "Maharashtra",
+    "postalCode": "422007",
+    "addressCountry": "IN"
+  },
+  "contactPoint": [
+    {
+      "@type": "ContactPoint",
+      "telephone": "+91-9090273434",
+      "contactType": "sales",
+      "areaServed": "IN"
+    },
+    {
+      "@type": "ContactPoint",
+      "telephone": "+91-9987703434",
+      "contactType": "customer service",
+      "areaServed": "IN"
+    }
+  ],
+  "areaServed": "IN",
+  "sameAs": [
+    "https://www.instagram.com/nikamengineering/",
+    "https://www.facebook.com/nikamengineering",
+    "https://www.youtube.com/channel/UCJkJcp9GFSTEXh2sM8TBlMQ",
+    "https://x.com/nikam_Eng"
+  ]
+}
+</script>
+
+<!-- Breadcrumb schema (helps Google show a clean path) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://nikamengineering.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Contact",
+      "item": "https://nikamengineering.com/contact/"
+    }
+  ]
+}
+</script>
+
 <title>Contact Oil Ghani Machine Manufacturer | Nikam Engineering</title>
 
 <meta name="description" content="Contact Nikam Engineering for Oil Ghani, wooden Ghani and cold press oil machines. Get product details, pricing, expert guidance and quotation in India.">
@@ -202,7 +268,7 @@ body {
                 </span>
 
                 <h1 class="contact-title">
-                    Let's Get In Touch
+                    Contact Oil Ghani Machine Maker in Nashik
                 </h1>
 
                 <p class="contact-desc">

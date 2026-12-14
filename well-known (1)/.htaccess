@@ -14,6 +14,17 @@ PassengerBaseURI "/"
 PassengerPython "/home/puvsczhq/virtualenv/nikamengineering.com/3.6/bin/python"
 
 # ==========================================================
+# WWW -> NON-WWW (one site address for Google)
+# www.nikamengineering.com/... -> https://nikamengineering.com/...
+# ==========================================================
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{HTTP_HOST} ^www\.nikamengineering\.com$ [NC]
+    RewriteRule ^(.*)$ https://nikamengineering.com/$1 [R=301,L]
+</IfModule>
+
+# ==========================================================
 # 301 REDIRECTS
 # ==========================================================
 

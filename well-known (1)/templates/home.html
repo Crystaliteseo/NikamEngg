@@ -2,8 +2,52 @@
 {% load static %}
 
 {% block extra_css %}
+
+<!-- LocalBusiness schema (business name card for Google) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "@id": "https://nikamengineering.com/#business",
+  "name": "Nikam Engineering Solutions",
+  "description": "Manufacturer of wooden oil ghani, kachi ghani and wood press cold press oil machines in Nashik, Maharashtra.",
+  "url": "https://nikamengineering.com/",
+  "logo": "https://nikamengineering.com/static/images/nikamlogo.webp",
+  "image": "https://nikamengineering.com/static/images/nikamlogo.webp",
+  "telephone": "+91-9090273434",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Plot No. 18/P/1, Behind SBI Satpur Branch, Sakal Circle, MIDC Satpur",
+    "addressLocality": "Nashik",
+    "addressRegion": "Maharashtra",
+    "postalCode": "422007",
+    "addressCountry": "IN"
+  },
+  "contactPoint": [
+    {
+      "@type": "ContactPoint",
+      "telephone": "+91-9090273434",
+      "contactType": "sales",
+      "areaServed": "IN"
+    },
+    {
+      "@type": "ContactPoint",
+      "telephone": "+91-9987703434",
+      "contactType": "customer service",
+      "areaServed": "IN"
+    }
+  ],
+  "areaServed": "IN",
+  "sameAs": [
+    "https://www.instagram.com/nikamengineering/",
+    "https://www.facebook.com/nikamengineering",
+    "https://www.youtube.com/channel/UCJkJcp9GFSTEXh2sM8TBlMQ",
+    "https://x.com/nikam_Eng"
+  ]
+}
+</script>
 <title>Best Oil Ghani Machine | Wood Pressed Oil Ghani Machine Manufacturer</title>
-<meta name="description" content="Looking for the best oil ghani machine? We offer high-quality wooden oil ghani machines, kachi ghani machines, and mustard oil ghani machines for home , commercial use. Check ghani oil extraction machine prices now!"/>
+<meta name="description" content="Wooden oil ghani, kachi ghani and mustard oil ghani machines for home and business. Made in Nashik by Nikam Engineering. Check prices today."/>
 <link rel="canonical" href="https://nikamengineering.com/" />
 <link rel="stylesheet" href="{% static 'css/home.css' %}">
 <!--<link rel="stylesheet" href="{% static 'css/global.css' %}">-->
@@ -177,11 +221,11 @@
 <!-- ================= STATS ================= -->
 <section class="stats-section">
     <div class="stats-container">
-        <div class="stat-box"><i class="fa-solid fa-user-check"></i><div class="stat-text"><h2>14+</h2><p>years experience </p></div></div>
-        <div class="stat-box"><i class="fas fa-industry"></i><div class="stat-text"><h2>6500+</h2><p>Machines delivered across the india</p></div></div>
-        <div class="stat-box"><i class="fa-solid fa-thumbs-up"></i><div class="stat-text"><h2>6500+</h2><p>Happy Customers</p></div></div>
-        <div class="stat-box"><i class="fas fa-comments"></i><div class="stat-text"><h2>14+ </h2><p>Installation Globally</p></div></div>
-         <div class="stat-box"><i class="fas fa-comments"></i><div class="stat-text"><h2>23+</h2><p>States of supply</p></div></div>
+        <div class="stat-box"><i class="fa-solid fa-user-check"></i><div class="stat-text"><div class="stat-number">14+</div><p>years experience </p></div></div>
+        <div class="stat-box"><i class="fas fa-industry"></i><div class="stat-text"><div class="stat-number">6500+</div><p>Machines delivered across the india</p></div></div>
+        <div class="stat-box"><i class="fa-solid fa-thumbs-up"></i><div class="stat-text"><div class="stat-number">6500+</div><p>Happy Customers</p></div></div>
+        <div class="stat-box"><i class="fas fa-comments"></i><div class="stat-text"><div class="stat-number">14+ </div><p>Installation Globally</p></div></div>
+         <div class="stat-box"><i class="fas fa-comments"></i><div class="stat-text"><div class="stat-number">23+</div><p>States of supply</p></div></div>
     </div>
 </section>
 
@@ -315,7 +359,7 @@
     <div class="row mt-4">
       <div class="col-lg-4 col-md-6 col-12 mb-4 animate-left">
         <div class="gallery-card">
-          <img src="{% static 'images/img10.webp' %}" class="img-fluid gallery-img"
+          <img src="{% static 'images/img10.webp' %}" class="img-fluid gallery-img" alt="Oil mill plant installed by Nikam Engineering"
              loading="lazy"
          decoding="async">
           <div class="gallery-overlay">
@@ -326,7 +370,7 @@
 
       <div class="col-lg-4 col-md-6 col-12 mb-4 animate-bottom">
         <div class="gallery-card">
-          <img src="{% static 'images/oilghani-machine18.webp' %}" class="img-fluid gallery-img"
+          <img src="{% static 'images/oilghani-machine18.webp' %}" class="img-fluid gallery-img" alt="Oil ghani machine packed for dispatch"
              loading="lazy"
          decoding="async">
           <div class="gallery-overlay">
@@ -337,7 +381,7 @@
 
       <div class="col-lg-4 col-md-6 col-12 mb-4 animate-right">
         <div class="gallery-card">
-          <img src="{% static 'images/oilghani-machine25.webp' %}" class="img-fluid gallery-img"
+          <img src="{% static 'images/oilghani-machine25.webp' %}" class="img-fluid gallery-img" alt="Oil ghani machine for overseas customer"
              loading="lazy"
          decoding="async">
           <div class="gallery-overlay">

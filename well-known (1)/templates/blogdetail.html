@@ -10,6 +10,19 @@
 {% endblock %}
 
 {% block meta %}
+
+<!-- Breadcrumb schema (helps Google show a clean path) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://nikamengineering.com/"},
+    {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://nikamengineering.com/blog/"},
+    {"@type": "ListItem", "position": 3, "name": "{{ blog.title|escapejs }}", "item": "https://nikamengineering.com/{{ blog.slug }}/"}
+  ]
+}
+</script>
     <meta
         name="description"
         content="{{ blog.seo.meta_description|default:blog.excerpt }}"

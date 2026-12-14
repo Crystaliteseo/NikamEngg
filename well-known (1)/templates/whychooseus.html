@@ -1,6 +1,28 @@
 {% extends 'index.html' %}
 {% load static %}
 {% block extra_css %}
+
+<!-- Breadcrumb schema (helps Google show a clean path) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://nikamengineering.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Why Choose Us",
+      "item": "https://nikamengineering.com/why-choose-us/"
+    }
+  ]
+}
+</script>
 <title>Why Choose Nikam Engineering for Oil Ghani Machines?</title>
 <meta name="description" content="Discover why businesses choose Nikam Engineering Solutions for quality Oil Ghani machines, reliable manufacturing, expert guidance and dependable after-sales support."/>
 

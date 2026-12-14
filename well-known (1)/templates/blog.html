@@ -2,305 +2,398 @@
 {% load static %}
 
 {% block extra_css %}
+
+<!-- Breadcrumb schema (helps Google show a clean path) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://nikamengineering.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://nikamengineering.com/blog/"
+    }
+  ]
+}
+</script>
 <title>Oil Ghani Machine & Cold Press Oil Blog | Nikam Engineering</title>
 <meta name="description" content="Read expert guides on Oil Ghani machines, wooden and Kachi Ghani machines, cold press oil extraction, machine prices, maintenance and oil business setup."/>
 <link rel="canonical" href="https://nikamengineering.com/blog/" />
 <link rel="stylesheet" href="{% static 'css/blog.css' %}">
+<style>
+
+/* ==========================================
+   BLOG GRID
+========================================== */
+
+.post-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(
+            auto-fit,
+            minmax(350px, 1fr)
+        );
+
+    gap: 24px;
+
+    padding: 32px 100px;
+}
+
+
+/* ==========================================
+   BLOG CARD
+========================================== */
+
+.post-card {
+
+    background: #ffffff;
+
+    border: 1px solid #e2e2e2;
+
+    border-radius: 6px;
+
+    padding: 10px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    transition:
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
+}
+
+
+.post-card:hover {
+
+    box-shadow:
+        0 4px 14px
+        rgba(0, 0, 0, 0.08);
+
+    transform:
+        translateY(-2px);
+}
+
+
+.post-card .cardbody {
+
+    display: flex;
+
+    flex-direction: column;
+
+    flex: 1;
+}
+
+
+/* ==========================================
+   TITLE
+========================================== */
+
+.post-card h3 {
+
+    margin:
+        0 0 12px;
+
+    font-size:
+        1.15rem;
+
+    line-height:
+        1.4;
+
+    font-weight:
+        700;
+}
+
+
+.post-card h3 a {
+
+    color:
+        #1a1a1a;
+
+    text-decoration:
+        underline;
+
+    text-decoration-thickness:
+        1px;
+
+    text-underline-offset:
+        3px;
+}
+
+
+.post-card h3 a:hover {
+
+    color:
+        #0d6b4f;
+}
+
+
+/* ==========================================
+   EXCERPT
+========================================== */
+
+.post-card .excerpt {
+
+    margin:
+        0 0 18px;
+
+    font-size:
+        0.95rem;
+
+    line-height:
+        1.6;
+
+    color:
+        #555555;
+
+    flex: 1;
+}
+
+
+/* ==========================================
+   READ MORE
+========================================== */
+
+.post-card .read-more {
+
+    display:
+        inline-block;
+
+    font-size:
+        0.85rem;
+
+    font-weight:
+        700;
+
+    letter-spacing:
+        0.03em;
+
+    color:
+        #2e8b57;
+
+    text-decoration:
+        none;
+
+    text-transform:
+        uppercase;
+
+    align-self:
+        flex-start;
+}
+
+
+.post-card .read-more:hover {
+
+    color:
+        #1f6b41;
+
+    text-decoration:
+        underline;
+}
+
+
+/* ==========================================
+   STATUS
+========================================== */
+
+.blog-loading,
+.blog-empty,
+.blog-error {
+
+    grid-column:
+        1 / -1;
+
+    text-align:
+        center;
+
+    color:
+        #777777;
+
+    padding:
+        40px 0;
+}
+
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (max-width: 900px) {
+
+    .post-grid {
+
+        grid-template-columns:
+            repeat(
+                2,
+                minmax(0, 1fr)
+            );
+
+        gap:
+            20px;
+
+        padding:
+            28px 30px;
+    }
+
+}
+
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 600px) {
+
+    .post-grid {
+
+        grid-template-columns:
+            1fr;
+
+        gap:
+            16px;
+
+        padding:
+            20px 16px;
+    }
+
+
+    .post-card {
+
+        padding:
+            12px;
+    }
+
+
+    .post-card h3 {
+
+        margin-bottom:
+            10px;
+    }
+
+
+    .post-card .excerpt {
+
+        margin-bottom:
+            14px;
+    }
+
+}
+
+
+/* ==========================================
+   SMALL MOBILE
+========================================== */
+
+@media (max-width: 380px) {
+
+    .post-grid {
+
+        padding:
+            16px 12px;
+
+        gap:
+            12px;
+    }
+
+
+    .post-card {
+
+        padding:
+            10px;
+    }
+
+
+    .post-card h3 {
+
+        font-size:
+            1rem;
+    }
+
+
+    .post-card .excerpt {
+
+        font-size:
+            0.88rem;
+    }
+
+
+    .post-card .read-more {
+
+        font-size:
+            0.8rem;
+    }
+
+}
+
+</style>
+
+
 {% endblock %}
 
 {% block content %}
 
 <section class="related">
 
+    <h1 class="blog-list-title">Oil Ghani Machine &amp; Cold Press Oil Blog</h1>
+
+    <p class="blog-list-intro">
+        Easy guides about oil ghani machines, prices, and starting a cold press oil business.
+    </p>
+
+    <!-- Posts are written into the page by the server (from data/blog.json),
+         so Google can see every link without running JavaScript. -->
     <div class="post-grid" id="blog-grid">
-        <p class="blog-loading">
-            Loading articles...
-        </p>
+
+        {% for post in posts %}
+        <article class="post-card">
+
+            <div class="cardbody">
+
+                <h3>
+                    <a href="{{ post.url }}">{{ post.title }}</a>
+                </h3>
+
+                <p class="excerpt">{{ post.excerpt }}</p>
+
+                <a href="{{ post.url }}" class="read-more">
+                    READ MORE &raquo;
+                </a>
+
+            </div>
+
+        </article>
+        {% empty %}
+        <p class="blog-empty">No articles available.</p>
+        {% endfor %}
+
     </div>
 
 </section>
 
-
-<script>
-document.addEventListener("DOMContentLoaded", function () {
-
-    const blogGrid = document.getElementById("blog-grid");
-
-    const jsonUrl = "/api/blogs/";
-
-    fetch(jsonUrl)
-        .then(response => {
-
-            if (!response.ok) {
-                throw new Error(
-                    "Failed to load blogs API"
-                );
-            }
-
-            return response.json();
-        })
-
-        .then(data => {
-
-            /*
-             * JSON structure:
-             *
-             * {
-             *     "blogs": [
-             *         {
-             *             "title": "...",
-             *             "slug": "...",
-             *             "status": "publish"
-             *         }
-             *     ]
-             * }
-             */
-
-            const blogs = Array.isArray(data.blogs)
-                ? data.blogs
-                : [];
-
-
-            /*
-             * Only published blogs
-             */
-            const publishedBlogs = blogs.filter(
-                blog => blog.status === "publish"
-            );
-
-
-            /*
-             * Sort newest first
-             */
-            publishedBlogs.sort(
-                (a, b) => {
-                    return (
-                        new Date(b.date) -
-                        new Date(a.date)
-                    );
-                }
-            );
-
-
-            /*
-             * Clear loading
-             */
-            blogGrid.innerHTML = "";
-
-
-            /*
-             * No blogs
-             */
-            if (publishedBlogs.length === 0) {
-
-                blogGrid.innerHTML = `
-                    <p class="blog-empty">
-                        No articles available.
-                    </p>
-                `;
-
-                return;
-            }
-
-
-            /*
-             * Create cards
-             */
-            publishedBlogs.forEach(blog => {
-
-                const content =
-                    blog.content || {};
-
-
-                /*
-                 * IMPORTANT:
-                 *
-                 * Use JSON slug.
-                 *
-                 * Example:
-                 *
-                 * blog.slug
-                 *
-                 * = oil-ghani-machine-price-in-india
-                 *
-                 * Result:
-                 *
-                 * /oil-ghani-machine-price-in-india/
-                 */
-                const slug = String(
-                    blog.slug || ""
-                ).trim();
-
-
-                /*
-                 * Skip invalid blog
-                 */
-                if (!slug) {
-
-                    console.warn(
-                        "Blog has no slug:",
-                        blog
-                    );
-
-                    return;
-                }
-
-
-                /*
-                 * Create blog URL
-                 */
-                const blogUrl =
-                    "/" + slug + "/";
-
-
-                /*
-                 * Extract first paragraph
-                 * if excerpt doesn't exist
-                 */
-                const tempDiv =
-                    document.createElement("div");
-
-                tempDiv.innerHTML =
-                    content.body || "";
-
-
-                const paragraphs =
-                    tempDiv.querySelectorAll("p");
-
-
-                let excerpt =
-                    blog.excerpt || "";
-
-
-                if (
-                    !excerpt &&
-                    paragraphs.length > 0
-                ) {
-
-                    excerpt =
-                        paragraphs[0]
-                            .textContent
-                            .trim();
-                }
-
-
-                /*
-                 * Limit excerpt
-                 */
-                if (excerpt.length > 150) {
-
-                    excerpt =
-                        excerpt.substring(
-                            0,
-                            150
-                        ) + "...";
-                }
-
-
-                /*
-                 * Escape values
-                 */
-                const title =
-                    escapeHtml(
-                        blog.title || ""
-                    );
-
-                const safeExcerpt =
-                    escapeHtml(
-                        excerpt
-                    );
-
-
-                /*
-                 * Create card
-                 */
-                blogGrid.insertAdjacentHTML(
-                    "beforeend",
-                    `
-                    <article class="post-card">
-
-                        <div class="cardbody">
-
-                            <h3>
-                                <a
-                                    href="${blogUrl}"
-                                >
-                                    ${title}
-                                </a>
-                            </h3>
-
-                            <p class="excerpt">
-                                ${safeExcerpt}
-                            </p>
-
-                            <a
-                                href="${blogUrl}"
-                                class="read-more"
-                            >
-                                READ MORE &raquo;
-                            </a>
-
-                        </div>
-
-                    </article>
-                    `
-                );
-
-            });
-
-        })
-
-        .catch(error => {
-
-            console.error(
-                "Blog loading error:",
-                error
-            );
-
-            blogGrid.innerHTML = `
-                <p class="blog-error">
-                    Unable to load articles.
-                    Please try again later.
-                </p>
-            `;
-        });
-
-
-    /*
-     * Escape HTML
-     */
-    function escapeHtml(value) {
-
-        if (!value) {
-            return "";
-        }
-
-        return String(value)
-            .replace(
-                /&/g,
-                "&amp;"
-            )
-            .replace(
-                /</g,
-                "&lt;"
-            )
-            .replace(
-                />/g,
-                "&gt;"
-            )
-            .replace(
-                /"/g,
-                "&quot;"
-            )
-            .replace(
-                /'/g,
-                "&#039;"
-            );
+<style>
+    .blog-list-title {
+        text-align: center;
+        font-size: clamp(26px, 4vw, 40px);
+        margin: 30px auto 10px;
+        padding: 0 15px;
     }
-
-});
-</script>
-
+    .blog-list-intro {
+        text-align: center;
+        max-width: 700px;
+        margin: 0 auto 20px;
+        padding: 0 15px;
+    }
+</style>
 
 <style>
 
@@ -610,5 +703,6 @@ document.addEventListener("DOMContentLoaded", function () {
 }
 
 </style>
+
 
 {% endblock %}
