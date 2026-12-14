@@ -33,12 +33,10 @@
         content="{{ blog.seo.robots|default:'index, follow' }}"
     >
 
-    {% if blog.seo.canonical_url %}
-        <link
-            rel="canonical"
-            href="{{ blog.seo.canonical_url }}"
-        >
-    {% endif %}
+    <link
+        rel="canonical"
+        href="{% if blog.seo.canonical_url %}{{ blog.seo.canonical_url }}{% else %}https://nikamengineering.com/{{ blog.slug }}/{% endif %}"
+    >
 
     <!-- Open Graph -->
     <meta
@@ -63,12 +61,13 @@
         >
     {% endif %}
 
-    {% if blog.social.og_url %}
-        <meta
-            property="og:url"
-            content="{{ blog.social.og_url }}"
-        >
-    {% endif %}
+    <meta
+        property="og:url"
+        content="{% if blog.social.og_url %}{{ blog.social.og_url }}{% elif blog.seo.canonical_url %}{{ blog.seo.canonical_url }}{% else %}https://nikamengineering.com/{{ blog.slug }}/{% endif %}"
+    >
+
+    <meta property="og:site_name" content="Nikam Engineering Solutions">
+    <meta property="og:locale" content="en_IN">
 
     {% if article_schema %}
         <script type="application/ld+json">
@@ -230,6 +229,34 @@
             </section>
 
         {% endif %}
+
+        <!-- Next steps: links to the main machine pages and other posts -->
+        <section class="blog-related" aria-labelledby="blog-related-title">
+
+            <h2 id="blog-related-title">
+                See Our Oil Ghani Machines
+            </h2>
+
+            <ul>
+                <li><a href="/oil-ghani-machine/">Wooden Oil Ghani Machine: 4 Models and Specs</a></li>
+                <li><a href="/oil-ghani-machine-price-in-india/">Oil Ghani Machine Price in India</a></li>
+                <li><a href="/wood-press-oil-ghani-machine/">Wood Press Oil Ghani Machine</a></li>
+                <li><a href="/contact/">Contact Us for a Quote</a></li>
+            </ul>
+
+            {% if related_posts %}
+                <h2>
+                    More From Our Blog
+                </h2>
+
+                <ul>
+                    {% for post in related_posts %}
+                        <li><a href="{{ post.url }}">{{ post.title }}</a></li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+
+        </section>
 
     </article>
 
@@ -524,6 +551,39 @@
     font-size: 14px;
 }
 
+
+/* ================================
+   Related links
+================================ */
+
+.blog-related {
+    margin-top: 60px;
+    padding-top: 35px;
+
+    border-top: 1px solid #e5e5e5;
+}
+
+.blog-related h2 {
+    margin: 0 0 15px;
+
+    color: #222;
+
+    font-size: 26px;
+}
+
+.blog-related ul {
+    margin: 0 0 30px;
+    padding-left: 20px;
+}
+
+.blog-related li {
+    margin-bottom: 8px;
+}
+
+.blog-related a {
+    color: #001f7a;
+    text-decoration: underline;
+}
 
 /* ================================
    FAQ

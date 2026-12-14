@@ -4,6 +4,12 @@
 # General Search Engine Crawlers
 User-agent: *
 Disallow: /cgi-bin/
+# Admin, form and data addresses: not useful in search results
+Disallow: /admin/
+Disallow: /api/
+Disallow: /form-popup/
+Disallow: /whatsapp-inquiry/
+Disallow: /chat-with-us.html
 
 # OpenAI Crawlers
 User-agent: GPTBot

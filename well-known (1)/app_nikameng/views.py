@@ -832,18 +832,29 @@ def blog_detail(request, slug):
         {}
     )
 
+    # Other posts to link to at the end of this post (internal links
+    # help Google find and rank every post).
+    related_posts = [
+        post for post in _load_published_blogs()
+        if post['url'] != '/' + requested_slug + '/'
+    ][:3]
+
     context = {
         'blog': blog,
 
+        'related_posts': related_posts,
+
+        # Only print schema when the post has it. json.dumps({}) gives
+        # "{}", which would print an empty schema block.
         'article_schema': json.dumps(
             article_schema,
             ensure_ascii=False
-        ),
+        ) if article_schema else '',
 
         'faq_schema': json.dumps(
             faq_schema,
             ensure_ascii=False
-        ),
+        ) if faq_schema else '',
     }
 
     return render(
