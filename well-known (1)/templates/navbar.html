@@ -1,0 +1,750 @@
+{% load static %}
+
+
+<div class="top-bar">
+    <div class="container d-flex justify-content-between align-items-center">
+        <div class="top-left d-flex gap-4">
+            <span><i class="fas fa-envelope"></i> sales@nikamengineering.com</span>
+            <span><i class="fas fa-phone"></i> +91 9987703434</span>
+        </div>
+        <div class="top-right d-flex align-items-center gap-3">
+            <span class="follow-text">Follow Us:</span>
+       <a href="https://www.facebook.com/nikamengineering" class="fb" target="_blank">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/5/51/Facebook_f_logo_%282019%29.svg" alt="Facebook" width="28">
+    </a>
+
+    <a href="https://x.com/nikam_Eng" class="tw" target="_blank">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="24" height="24">
+            <path fill="white" d="M438.3 73.7c-15.3-15.3-40.1-15.3-55.4 0L256 200.6 129.1 73.7c-15.3-15.3-40.1-15.3-55.4 0s-15.3 40.1 0 55.4L200.6 256 73.7 382.9c-15.3 15.3-15.3 40.1 0 55.4s40.1 15.3 55.4 0L256 311.4 382.9 438.3c15.3 15.3 40.1 15.3 55.4 0s15.3-40.1 0-55.4L311.4 256 438.3 129.1c15.3-15.3 15.3-40.1 0-55.4z"/>
+        </svg>
+    </a>
+
+    <a href="https://www.youtube.com/channel/UCJkJcp9GFSTEXh2sM8TBlMQ" class="yt" target="_blank">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/0/09/YouTube_full-color_icon_%282017%29.svg"
+             alt="YouTube"
+             width="28">
+    </a>
+
+    <a href="https://www.instagram.com/nikamengineering/" class="ig" target="_blank">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/e/e7/Instagram_logo_2016.svg" alt="Instagram" width="28">
+    </a>
+        </div>
+    </div>
+</div>
+
+<nav class="main-navbar sticky-top">
+    <div class="container d-flex align-items-center justify-content-between">
+
+        <a href="#" class="navbar-logo d-flex align-items-center gap-4">
+             <div class="logo-wrapper">
+        <!-- Spinner Image -->
+        <img src="{% static 'images/Asset 1.png' %}" class="logo-spinner" alt="spinner">
+
+        <!-- Main Logo -->
+        <img src="{% static 'images/Untitled-1.png' %}" class="logo-img" alt="Nikam Engineering">
+    </div>
+            <span class="logo-text text-center">NIKAM ENGINEERING <br />
+                SOLUTIONS</span>
+        </a>
+
+
+        <div class="contact-info d-flex align-items-center gap-5">
+            <div class="contact-item d-flex align-items-center gap-2">
+                <i class="fas fa-envelope"></i>
+                <div>
+                    <small>Send Your Enquiry</small>
+                    <strong><a href="mailto:sales@nikamengineering.com">sales@nikamengineering.com</a></strong>
+                </div>
+            </div>
+            <div class="contact-item d-flex align-items-center gap-2">
+                <i class="fas fa-phone"></i>
+                <div>
+                    <small>Phone Number</small>
+                    <strong>+91 9987703434</strong>
+                </div>
+            </div>
+            <div class="contact-item d-flex align-items-center gap-2">
+                <i class="fas fa-map-marker-alt"></i>
+                <div>
+                    <small>Factory  Address</small>
+                    <strong>Plot No.18/P1 MIDC Satpur, <br/>Nashik, Maharashtra</strong>
+                </div>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<nav class="secondary-navbar">
+    <div class="container secondary-flex">
+
+        <div class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <ul class="nav-links" id="navMenu">
+
+            <li><a href="/">Home</a></li>
+            <li><a href="../about-us-oil-extraction-machine/">About Us</a></li>
+            <li class="dropdown">
+                <a href="#" class="dropdown-toggle">Company</a>
+                <ul class="dropdown-menu">
+                    <li><a href="../history-wooden-oil-ghani-machine/">History</a></li>
+                    <li><a href="../objective/">Objective</a></li>
+                    <li><a href="../infrastructure/">Infrastructure</a></li>
+                    <li><a href="../why-choose-us/">Why Choose Us</a></li>
+                    <li><a href="../directors/">Director</a></li>
+                </ul>
+            </li>
+
+            <li class="dropdown">
+                <a href="#" class="dropdown-toggle">Products</a>
+                <ul class="dropdown-menu">
+                    <li><a href="{% url 'oil-ghani-machine' %}">Oil Ghani Machine</a></li>
+                </ul>
+            </li>
+            <li class="dropdown">
+                <a href="#" class="dropdown-toggle">Media</a>
+                <ul class="dropdown-menu">
+                    <li><a href="../gallery">Gallery</a></li>
+                    <li><a href="../youtube">YouTube</a></li>
+                    <li><a href="../certification">Certification</a></li>
+        <li><a href="../blog">BLog</a></li>
+                </ul>
+            </li>
+            <li><a href="../contact/">Contact</a></li>
+        </ul>
+
+        <!-- RIGHT BUTTON -->
+           <a href="https://drive.google.com/file/d/12PYVIrjJ7JzmNz0sxY4A9jQ3oog3XWUj/view?usp=sharing" class="btn-get-brouchers">Download Brouchers</a>
+        <a href="../contact/" class="btn-get-touch">Get In Touch</a>
+
+    </div>
+</nav>
+<script>
+    const hamburger = document.getElementById("hamburger");
+    const navMenu = document.getElementById("navMenu");
+
+    // Toggle mobile menu
+    hamburger.addEventListener("click", () => {
+        navMenu.classList.toggle("active");
+    });
+
+    // Dropdown toggle
+    document.querySelectorAll('.dropdown-toggle').forEach(toggle => {
+        toggle.addEventListener('click', function (e) {
+            e.preventDefault();
+            e.stopPropagation(); // ✅ VERY IMPORTANT
+
+            const parent = this.parentElement;
+
+            document.querySelectorAll('.dropdown').forEach(drop => {
+                if (drop !== parent) drop.classList.remove('active');
+            });
+
+            parent.classList.toggle('active');
+        });
+    });
+
+    // Close dropdown when clicking outside
+    document.addEventListener('click', function () {
+        document.querySelectorAll('.dropdown').forEach(drop => {
+            drop.classList.remove('active');
+        });
+    });
+
+    // Close menu AFTER clicking normal links (NOT dropdown toggle)
+    document.querySelectorAll('.nav-links a:not(.dropdown-toggle)').forEach(link => {
+        link.addEventListener('click', () => {
+            if (window.innerWidth <= 768) {
+                navMenu.classList.remove('active');
+            }
+        });
+    });
+</script>
+
+
+
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+        background: #fff;
+    }
+
+    .container {
+        /*max-width: 1400px;*/
+        width: 100%;
+        margin: 0 auto;
+    }
+
+    /* TOP BAR */
+    .top-bar {
+        background: linear-gradient(135deg, #061733, #0a1f44);
+        color: #ecf0f1;
+        font-size: 14px;
+        padding: 10px 0;
+        border-bottom: 3px solid #3498db;
+    }
+
+    .top-bar .top-left span {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 400;
+        transition: color 0.3s;
+    }
+
+    .top-bar .top-left span i {
+        color: #fbb031;
+        font-size: 16px;
+    }
+
+    .top-bar .top-left span:hover {
+        color: #3498db;
+        cursor: pointer;
+    }
+
+    .top-right .follow-text {
+        font-size: 13px;
+        color: #95a5a6;
+        margin-right: 6px;
+    }
+
+    .top-right a {
+        color: #ecf0f1;
+        width: 34px;
+        height: 34px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 6px;
+        background: rgba(255 255 255 / 0.1);
+        transition: background 0.3s ease, transform 0.3s ease;
+        font-size: 16px;
+        text-decoration: none;
+    }
+    .top-right a.fb:hover {
+    background: #1877f2;
+}
+
+/* Instagram */
+.top-right a.ig:hover {
+   background: radial-gradient(circle at 30% 107%, 
+        #fdf497 0%, #fdf497 5%, 
+        #fd5949 45%, #d6249f 60%, 
+        #285AEB 90%);
+}
+
+/* Twitter */
+.top-right a.tw:hover {
+    background: #1da1f2;
+}
+
+/* YouTube */
+.top-right a.yt:hover {
+    background: #ff0000;
+}
+
+    /*.top-right a:hover {*/
+    /*    background: #3498db;*/
+    /*    color: #fff;*/
+    /*    transform: translateY(-3px);*/
+    /*}*/
+
+ .main-navbar {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:20px;
+    padding:8px 0;
+    background: #ffffff;
+}
+    .hamburger {
+        display: none;
+        flex-direction: column;
+        gap: 6px;
+        cursor: pointer;
+    }
+
+    .hamburger span {
+        width: 26px;
+        height: 3px;
+        background: #000;
+    }
+
+    .navbar-logo {
+        color: #071c3f;
+        font-weight: 700;
+        font-size: 24px;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+    }
+    .navbar-logo{
+    display: flex;
+    align-items: center;
+}
+
+
+/* Wrapper */
+/*.logo-wrapper{*/
+/*    position: relative;*/
+/*    width: clamp(60px, 6vw, 200px);*/
+/*    height: clamp(60px, 6vw, 200px);*/
+/*}*/
+
+/* Spinner */
+/*.logo-spinner{*/
+/*    position: absolute;*/
+/*    width: 120%;*/
+/*    height: 120%;*/
+/*    top: 0;*/
+/*    left: 0;*/
+/*    animation: spin 20s linear infinite;*/
+/*    z-index: 1;*/
+/*}*/
+
+/* Center logo */
+/*.logo-img{*/
+/*    position: absolute;*/
+/*    width: 100%;*/
+/*    height: 100%;*/
+/*    border-radius: 50%;*/
+/*    object-fit: cover;*/
+/*    z-index: 2;*/
+/*}*/
+
+/* Animation */
+/*@keyframes spin{*/
+/*    from{ transform: rotate(0deg); }*/
+/*    to{ transform: rotate(360deg); }*/
+/*}*/
+
+/* Logo text */
+/*.logo-text{*/
+/*    margin-left: 10px;*/
+/*    line-height: 1.1;*/
+/*    font-family: 'Poppins', sans-serif;*/
+/*    letter-spacing: 0.3px;*/
+/*    font-size: clamp(14px, 1.2vw, 20px);*/
+/*}*/
+/* Main Logo Area */
+.logo-container{
+    display:flex;
+    align-items:center;
+    gap:clamp(5px,1vw,10px);
+}
+
+
+/* Logo wrapper */
+.logo-wrapper{
+    position:relative;
+
+    width:clamp(50px,8vw,120px);
+    height:clamp(50px,8vw,120px);
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    flex-shrink:0;
+}
+
+
+/* Rotating circle */
+.logo-spinner{
+    position:absolute;
+
+    width:110%;
+    height:110%;
+
+    top:50%;
+    left:50%;
+
+    transform:translate(-50%, -50%);
+
+    animation:spin 20s linear infinite;
+
+    object-fit:contain;
+
+    z-index:1;
+}
+
+
+/* Center Logo */
+.logo-img{
+    position:absolute;
+
+    width:98%;
+    height:98%;
+
+    top:50%;
+    left:50%;
+
+    transform:translate(-50%, -50%);
+
+    object-fit:contain;
+
+    z-index:2;
+}
+
+
+@keyframes spin{
+
+    from{
+        transform:translate(-50%, -50%) rotate(0deg);
+    }
+
+    to{
+        transform:translate(-50%, -50%) rotate(360deg);
+    }
+
+}
+
+
+/* Text */
+.logo-text{
+    font-family:'Poppins',sans-serif;
+    line-height:1.2;
+}
+
+
+.logo-text h4{
+    margin:0;
+
+    font-size:clamp(15px,1.8vw,28px);
+
+    font-weight:700;
+
+    color:#0d3a91;
+}
+
+
+.logo-text p{
+    margin:4px 0 0;
+
+    font-size:clamp(11px,1vw,16px);
+
+    color:#555;
+}
+
+
+/* Large Tablet */
+@media(max-width:1200px){
+
+    .logo-wrapper{
+        width:100px;
+        height:100px;
+    }
+
+}
+
+
+/* Tablet */
+@media(max-width:992px){
+
+    .logo-container{
+        gap:8px;
+    }
+
+    .logo-wrapper{
+        width:85px;
+        height:85px;
+    }
+
+}
+
+
+/* Mobile */
+@media(max-width:768px){
+
+    .logo-container{
+        gap:6px;
+    }
+
+    .logo-wrapper{
+        width:65px;
+        height:65px;
+    }
+
+    .logo-text h4{
+        font-size:16px;
+    }
+
+    .logo-text p{
+        font-size:11px;
+    }
+
+}
+
+
+/* Small Mobile */
+@media(max-width:480px){
+
+    .logo-wrapper{
+        width:55px;
+        height:55px;
+    }
+
+    .logo-text h4{
+        font-size:14px;
+    }
+
+    .logo-text p{
+        font-size:10px;
+    }
+
+}
+/*@media (max-width: 992px){*/
+
+/*    .logo-wrapper{*/
+/*        width: 80px;*/
+/*        height: 80px;*/
+/*    }*/
+
+/*    .logo-text{*/
+/*        font-size: 18px;*/
+/*    }*/
+/*}*/
+
+/* Mobile */
+/*@media (max-width: 768px){*/
+
+/*    .logo-wrapper{*/
+/*        width: 60px;*/
+/*        height: 60px;*/
+/*    }*/
+
+/*    .logo-text{*/
+/*        font-size: 15px;*/
+/*    }*/
+
+/*    .navbar-logo{*/
+/*        gap: 10px;*/
+/*    }*/
+/*}*/
+
+/* Small Mobile */
+/*@media (max-width: 480px){*/
+
+/*    .logo-wrapper{*/
+/*        width: 50px;*/
+/*        height: 50px;*/
+/*    }*/
+
+/*    .logo-text{*/
+/*        font-size: 13px;*/
+/*    }*/
+/*}*/
+
+
+
+    .contact-info {
+        gap: 40px;
+    }
+
+    .contact-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: #2c3e50;
+        font-size: 15px;
+    }
+
+    .contact-item i {
+        color: #fbb031;
+        font-size: 25px;
+        margin-right: 10px;
+    }
+
+    .contact-item small {
+        display: block;
+        font-weight: 500;
+        color: #999;
+        font-size: 14px;
+        line-height: 1.5;
+    }
+
+    .contact-item strong {
+        font-weight: 700;
+        font-size: 16px;
+        line-height: 1.2;
+    }
+
+    .secondary-navbar {
+        padding: 10px 0;
+    }
+
+    .secondary-flex {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .nav-links {
+        list-style: none;
+        display: flex;
+        gap: 50px;
+        margin: 0;
+        padding: 0;
+    }
+
+    .nav-links li a {
+        color: black;
+        text-decoration: none;
+        font-weight: 500;
+        font-size: 18px;
+        transition: color 0.3s ease;
+    }
+
+    .nav-links li a:hover {
+        color: #f9b233;
+
+    }
+
+    .btn-get-touch {
+        background-color: #f9b233;
+        color: #000;
+        padding: 10px 20px;
+        text-decoration: none;
+        font-weight: 600;
+        border-radius: 4px;
+        transition: background 0.3s ease;
+    }
+
+    .btn-get-touch:hover {
+        background-color: #e0a11f;
+    }
+    
+    .btn-get-brouchers{
+        background-color: #FF0000;
+        color: #fff;
+        padding: 10px 20px;
+        text-decoration: none;
+        font-weight: 600;
+        border-radius: 4px;
+        transition: background 0.3s ease;
+        margin-left:180px;
+
+    }
+
+    .dropdown-menu {
+        position: absolute;
+        top: 120%;
+        left: 0;
+        background: #fff;
+        min-width: 220px;
+        display: none;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, .15);
+    }
+
+    .dropdown-menu li a {
+        display: block;
+        padding: 12px 18px;
+    }
+
+    .dropdown.active .dropdown-menu {
+        display: block;
+    }
+
+    /* FIX SECONDARY NAVBAR VISUAL */
+    .secondary-navbar {
+        background: #ffffff;
+        border-top: 1px solid #eee;
+        border-bottom: 1px solid #eee;
+    }
+
+    /* FIX DROPDOWN POSITION */
+    .dropdown {
+        position: relative;
+    }
+
+    /* MOBILE MENU FIX */
+    @media (max-width: 768px) {
+
+        .nav-links {
+            position: absolute;
+            top: 200px;
+            left: 0;
+            width: 100%;
+            background: #fff;
+            flex-direction: column;
+            gap: 20px;
+            padding: 20px;
+            display: none;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            z-index: 999;
+        }
+
+        .nav-links.active {
+            display: flex;
+        }
+
+        .dropdown-menu {
+            position: static;
+            box-shadow: none;
+            padding-left: 15px;
+        }
+
+        .top-bar {
+            display: none;
+        }
+
+        .contact-info {
+            display: none !important;
+        }
+    .btn-get-brouchers{
+        background-color: #FF0000;
+        color: #fff;
+        padding: 5px 10px;
+        text-decoration: none;
+        font-weight: 400;
+        border-radius: 4px;
+        transition: background 0.3s ease;
+        margin-left:10px;
+        margin-right:2px;
+        width:100px;
+
+    }
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 1024px) {
+        .nav-menu>li>a {
+            padding: 10px 12px;
+            font-size: 15px;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .hamburger {
+            display: flex;
+        }
+
+        .contact-info {
+            display: none;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .top-left {
+            flex-direction: column;
+            gap: 6px;
+        }
+    }
+.contact-item a[href^="mailto:"] {
+  color: #000;
+  text-decoration: none;
+}
+</style>
+
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet" />

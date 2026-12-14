@@ -1,0 +1,665 @@
+
+<!-- ═══════════════════════════════════════════
+WhatsApp Floating Button + Modal
+Django Version
+═══════════════════════════════════════════ -->
+
+<style>
+  /* ── Floating button ── */
+  .wa-fab {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #25D366;
+    color: #fff;
+    padding: 13px 22px;
+    border-radius: 50px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 15px;
+    cursor: pointer;
+    border: none;
+    box-shadow: 0 4px 20px rgba(37, 211, 102, .40);
+    transition: transform .15s, box-shadow .15s;
+  }
+
+  .wa-fab:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 26px rgba(37, 211, 102, .50);
+  }
+
+  .wa-fab svg {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+  }
+
+  /* ── Overlay ── */
+  .wa-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, .45);
+    z-index: 10000;
+    align-items: flex-end;
+    justify-content: flex-end;
+    padding: 100px 28px 28px;
+  }
+
+  .wa-overlay.open {
+    display: flex;
+  }
+
+  /* ── Modal ── */
+  .wa-modal {
+    background: #fff;
+    border-radius: 20px;
+    width: 340px;
+    max-width: calc(100vw - 32px);
+    overflow: hidden;
+    box-shadow: 0 16px 48px rgba(0, 0, 0, .22);
+    transform: translateY(20px);
+    opacity: 0;
+    transition: transform .25s ease, opacity .25s ease;
+  }
+
+  .wa-overlay.open .wa-modal {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  /* ── Header ── */
+  .wa-modal-header {
+    background: #25D366;
+    padding: 16px 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .wa-modal-header svg {
+    width: 26px;
+    height: 26px;
+    flex-shrink: 0;
+  }
+
+  .wa-modal-header p {
+    color: #fff;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 15px;
+    margin: 0;
+    flex: 1;
+  }
+
+  .wa-close-btn {
+    background: none;
+    border: none;
+    color: rgba(255, 255, 255, .85);
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0;
+  }
+
+  .wa-close-btn:hover {
+    color: #fff;
+  }
+
+  /* ── Body ── */
+  .wa-modal-body {
+    padding: 20px;
+  }
+
+  .wa-hint {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    color: #6b7280;
+    line-height: 1.55;
+    margin: 0 0 14px;
+  }
+
+  .wa-msg-status {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    margin: 0 0 10px;
+    min-height: 18px;
+  }
+
+  .wa-msg-status.error {
+    color: #dc2626;
+  }
+
+  .wa-msg-status.success {
+    color: #16a34a;
+  }
+
+  /* ── Inputs ── */
+  #waName,
+  #waMessage,
+  #waPhone {
+    width: 100%;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    color: #1f2937;
+    border: 1.5px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 11px 13px;
+    outline: none;
+    box-sizing: border-box;
+    transition: border-color .2s;
+  }
+
+  #waName {
+    margin-bottom: 10px;
+  }
+
+  #waMessage {
+    resize: none;
+    display: block;
+  }
+
+  #waPhone {
+    margin-top: 10px;
+  }
+
+  #waName:focus,
+  #waMessage:focus,
+  #waPhone:focus {
+    border-color: #25D366;
+  }
+
+  /* ── Submit ── */
+  .wa-submit-btn {
+    width: 100%;
+    margin-top: 14px;
+    background: #25D366;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 12px;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: background .2s;
+  }
+
+  .wa-submit-btn:hover {
+    background: #1ebe5a;
+  }
+
+  .wa-submit-btn:disabled {
+    background: #9ca3af;
+    cursor: not-allowed;
+  }
+
+  .wa-submit-btn svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  /* ── Mobile ── */
+   /* ── Honeypot: hidden from genuine visitors ── */
+   .wa-hp-field {
+     position: absolute !important;
+     left: -9999px !important;
+     width: 1px !important;
+     height: 1px !important;
+     overflow: hidden !important;
+   }
+
+  @media (max-width: 480px) {
+
+    .wa-fab span {
+      display: none;
+    }
+
+    .wa-fab {
+      padding: 14px;
+      border-radius: 50%;
+      bottom: 20px;
+      right: 16px;
+    }
+
+    .wa-overlay {
+      padding: 0;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .wa-modal {
+      width: 100%;
+      max-width: 100%;
+      border-radius: 20px 20px 0 0;
+    }
+  }
+</style>
+
+
+<!-- ═══════════════════════════════════════════
+WhatsApp Number
+Use international format without + in JavaScript
+India: 919850511000
+═══════════════════════════════════════════ -->
+
+<span
+  id="whatsapp-number"
+  style="display:none;"
+>919850511000</span>
+
+{% csrf_token %}
+
+
+<!-- ═══════════════════════════════════════════
+Floating Button
+═══════════════════════════════════════════ -->
+
+<button
+  type="button"
+  class="wa-fab"
+  id="waFab"
+  aria-label="Chat with us on WhatsApp"
+>
+
+  <svg
+    viewBox="0 0 24 24"
+    fill="white"
+    aria-hidden="true"
+  >
+    <path
+      d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"
+    />
+
+    <path
+      d="M12 0C5.373 0 0 5.373 0 12c0 2.122.554 4.112 1.523 5.843L.057 23.514a.5.5 0 0 0 .637.606l5.853-1.53A11.944 11.944 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.885 0-3.65-.52-5.162-1.426l-.37-.22-3.827 1.001 1.028-3.726-.241-.383A9.956 9.956 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"
+    />
+  </svg>
+
+  <span>Chat with us</span>
+
+</button>
+
+
+<!-- ═══════════════════════════════════════════
+Modal
+═══════════════════════════════════════════ -->
+
+<div
+  class="wa-overlay"
+  id="waOverlay"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Chat with us on WhatsApp"
+>
+
+  <div class="wa-modal">
+
+    <!-- Header -->
+    <div class="wa-modal-header">
+
+      <svg
+        viewBox="0 0 24 24"
+        fill="white"
+        aria-hidden="true"
+      >
+        <path
+          d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.05-.371-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"
+        />
+
+        <path
+          d="M12 0C5.373 0 0 5.373 0 12c0 2.122.554 4.112 1.523 5.843L.057 23.514a.5.5 0 0 0 .637.606l5.853-1.53A11.944 11.944 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.885 0-3.65-.52-5.162-1.426l-.37-.22-3.827 1.001 1.028-3.726-.241-.383A9.956 9.956 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"
+        />
+      </svg>
+
+      <p>Chat with us on WhatsApp</p>
+
+      <button
+        type="button"
+        class="wa-close-btn"
+        id="waClose"
+        aria-label="Close"
+      >
+        ×
+      </button>
+
+    </div>
+
+
+    <!-- Body -->
+    <div class="wa-modal-body">
+
+      <p class="wa-hint">
+        Send us a message and we'll reply on WhatsApp shortly.
+      </p>
+
+      <p
+        class="wa-msg-status"
+        id="waMsgStatus"
+      ></p>
+
+
+      <!-- Name -->
+      <input
+        id="waName"
+        type="text"
+        placeholder="Enter your name"
+        maxlength="100"
+        autocomplete="name"
+      >
+
+
+      <!-- Message -->
+      <textarea
+        id="waMessage"
+        rows="4"
+        placeholder="Enter your enquiry"
+        maxlength="2000"
+      ></textarea>
+
+
+      <!-- Honeypot: keep empty; hidden from genuine visitors -->
+      <div class="wa-hp-field" aria-hidden="true">
+        <label for="waWebsite">Website</label>
+        <input
+          type="text"
+          id="waWebsite"
+          name="website"
+          tabindex="-1"
+          autocomplete="off"
+        >
+      </div>
+
+      <!-- Mobile -->
+      <input
+        id="waPhone"
+        type="tel"
+        placeholder="Enter your mobile number"
+        inputmode="numeric"
+        pattern="[6-9][0-9]{9}"
+        minlength="10"
+        maxlength="10"
+        autocomplete="tel"
+      >
+
+
+      <!-- Submit -->
+      <button
+        type="button"
+        class="wa-submit-btn"
+        id="waSubmit"
+      >
+
+        <svg
+          viewBox="0 0 24 24"
+          fill="white"
+          aria-hidden="true"
+        >
+          <path
+            d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.198.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"
+          />
+
+          <path
+            d="M12 0C5.373 0 0 5.373 0 12c0 2.122.554 4.112 1.523 5.843L.057 23.514a.5.5 0 0 0 .637.606l5.853-1.53A11.944 11.944 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.885 0-3.65-.52-5.162-1.426l-.37-.22-3.827 1.001 1.028-3.726-.241-.383A9.956 9.956 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"
+          />
+        </svg>
+
+        <span id="waSubmitText">
+          Start Chatting
+        </span>
+
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<script>
+(function () {
+  'use strict';
+
+  function initWhatsAppModal() {
+    const fab = document.getElementById('waFab');
+    const overlay = document.getElementById('waOverlay');
+    const closeBtn = document.getElementById('waClose');
+    const submitBtn = document.getElementById('waSubmit');
+
+    const msgEl = document.getElementById('waMessage');
+    const nameEl = document.getElementById('waName');
+    const phoneEl = document.getElementById('waPhone');
+    const statusEl = document.getElementById('waMsgStatus');
+    const submitText = document.getElementById('waSubmitText');
+    const websiteEl = document.getElementById('waWebsite');
+    const numberEl = document.getElementById('whatsapp-number');
+
+    // Stop if the required HTML elements are missing.
+    if (
+      !fab || !overlay || !closeBtn || !submitBtn ||
+      !msgEl || !nameEl || !phoneEl || !statusEl ||
+      !submitText || !websiteEl || !numberEl
+    ) {
+      return;
+    }
+
+    const waNumber = numberEl.textContent.replace(/\D/g, '');
+
+    // Always start with the modal closed.
+    overlay.classList.remove('open');
+    overlay.style.setProperty('display', 'none', 'important');
+    overlay.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+
+    function getCsrfToken() {
+      const input = document.querySelector(
+        'input[name="csrfmiddlewaretoken"]'
+      );
+      return input ? input.value : '';
+    }
+
+    function showError(message) {
+      statusEl.className = 'wa-msg-status error';
+      statusEl.textContent = message;
+    }
+
+    function showSuccess(message) {
+      statusEl.className = 'wa-msg-status success';
+      statusEl.textContent = message;
+    }
+
+    function clearStatus() {
+      statusEl.className = 'wa-msg-status';
+      statusEl.textContent = '';
+    }
+
+    function openModal() {
+      overlay.style.removeProperty('display');
+      overlay.classList.add('open');
+      overlay.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+
+      setTimeout(function () {
+        nameEl.focus();
+      }, 150);
+    }
+
+    function closeModal() {
+      overlay.classList.remove('open');
+      overlay.style.setProperty('display', 'none', 'important');
+      overlay.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      fab.focus();
+    }
+
+    // Open only when the floating button is clicked.
+    fab.addEventListener('click', openModal);
+    closeBtn.addEventListener('click', closeModal);
+
+    overlay.addEventListener('click', function (event) {
+      if (event.target === overlay) {
+        closeModal();
+      }
+    });
+
+    document.addEventListener('keydown', function (event) {
+      if (
+        event.key === 'Escape' &&
+        overlay.classList.contains('open')
+      ) {
+        closeModal();
+      }
+    });
+
+    // Allow digits only in the mobile number field.
+    phoneEl.addEventListener('input', function () {
+      this.value = this.value.replace(/\D/g, '').slice(0, 10);
+    });
+
+    submitBtn.addEventListener('click', async function () {
+      if (submitBtn.disabled) return;
+
+      clearStatus();
+
+      const name = nameEl.value.trim();
+      const message = msgEl.value.trim();
+      const phone = phoneEl.value.trim();
+      const website = websiteEl.value.trim();
+
+      // Honeypot: reject bot submissions.
+      if (website) {
+        showError('Unable to process this request.');
+        return;
+      }
+
+      if (!name) {
+        showError('Please enter your name.');
+        nameEl.focus();
+        return;
+      }
+
+      if (!message) {
+        showError('Please enter a message.');
+        msgEl.focus();
+        return;
+      }
+
+      if (!/^[6-9][0-9]{9}$/.test(phone)) {
+        showError('Please enter a valid 10-digit mobile number.');
+        phoneEl.focus();
+        return;
+      }
+
+      const csrfToken = getCsrfToken();
+
+      if (!csrfToken) {
+        showError('Security token missing. Please refresh the page.');
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitText.textContent = 'Sending...';
+
+      try {
+        const formData = new FormData();
+        formData.append('name', name);
+        formData.append('message', message);
+        formData.append('mobile', phone);
+        formData.append('website', website);
+        formData.append('form_type', 'inquiry');
+
+        const response = await fetch('/whatsapp-inquiry/', {
+          method: 'POST',
+          body: formData,
+          credentials: 'same-origin',
+          headers: {
+            'X-CSRFToken': csrfToken,
+            'Accept': 'application/json'
+          }
+        });
+
+        const contentType =
+          response.headers.get('content-type') || '';
+
+        if (!contentType.includes('application/json')) {
+          throw new Error(
+            response.status === 403
+              ? 'Security check failed. Refresh the page and try again.'
+              : 'Server error. Please try again.'
+          );
+        }
+
+        const result = await response.json();
+
+        if (!response.ok || result.status !== 'success') {
+          throw new Error(
+            result.message || 'Unable to send your inquiry.'
+          );
+        }
+
+        showSuccess('Inquiry email sent successfully!');
+
+        // Prepare the WhatsApp message.
+        const whatsappMessage =
+          'Name: ' + name +
+          '\nPhone: ' + phone +
+          '\nMessage: ' + message;
+
+        const waUrl =
+          'https://wa.me/' + waNumber +
+          '?text=' + encodeURIComponent(whatsappMessage);
+
+        // Open WhatsApp only after Django confirms success.
+        const whatsappWindow = window.open(
+          waUrl,
+          '_blank',
+          'noopener,noreferrer'
+        );
+
+        // Clear fields after successful email submission.
+        nameEl.value = '';
+        msgEl.value = '';
+        phoneEl.value = '';
+
+        if (!whatsappWindow) {
+          showSuccess(
+            'Inquiry email sent. If WhatsApp did not open, use this number: ' +
+            waNumber
+          );
+        }
+
+        setTimeout(closeModal, 1500);
+
+      } catch (error) {
+        console.error('WhatsApp inquiry error:', error);
+        showError(
+          error.message || 'Unable to connect to the server. Please try again.'
+        );
+      } finally {
+        submitBtn.disabled = false;
+        submitText.textContent = 'Start Chatting';
+      }
+    });
+  }
+
+  // Works whether the script is in the page head or footer.
+  if (document.readyState === 'loading') {
+    document.addEventListener(
+      'DOMContentLoaded',
+      initWhatsAppModal,
+      { once: true }
+    );
+  } else {
+    initWhatsAppModal();
+  }
+})();
+</script>

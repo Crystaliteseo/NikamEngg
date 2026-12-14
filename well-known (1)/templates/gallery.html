@@ -1,0 +1,188 @@
+{% extends 'index.html' %}
+{% load static %}
+
+{% block extra_css %}
+<title>Oil Ghani Machine Gallery & Installations | Nikam Engineering
+</title>
+<meta name="description" content="Explore Nikam Engineering's Oil Ghani machine gallery featuring wooden Ghani machines, manufacturing, installations and cold press oil extraction equipment.
+"/>
+<link rel="canonical" href="https://nikamengineering.com/gallery/" />
+<style> .hero-section {
+        height: 300px;
+        background: linear-gradient(135deg, #2c3e50, #3498db);
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        margin-bottom:20px;
+    }
+
+    .hero-section::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url(https://demonikam.puvsoft.in/static/gallery/admin-ajax%20(38).webp') center/cover;
+        opacity: 0.12;
+    }
+
+    .floating-circle {
+        position: absolute;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.05);
+        animation: float 15s infinite ease-in-out;
+    }
+
+    .circle-1 {
+        width: 350px;
+        height: 350px;
+        top: -100px;
+        right: -100px;
+        animation-delay: 0s;
+    }
+
+    .circle-2 {
+        width: 250px;
+        height: 250px;
+        bottom: -50px;
+        left: -50px;
+        animation-delay: 3s;
+    }
+
+    .circle-3 {
+        width: 150px;
+        height: 150px;
+        top: 50%;
+        left: 10%;
+        animation-delay: 6s;
+    }
+
+    @keyframes float {
+
+        0%,
+        100% {
+            transform: translateY(0) scale(1);
+        }
+
+        50% {
+            transform: translateY(-30px) scale(1.1);
+        }
+    }
+    
+    .hero-content {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+        color: #fff;
+    }
+
+    .hero-content h1 {
+        font-size: 4.5rem;
+        font-weight: 800;
+        margin-bottom: 25px;
+        text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .hero-divider {
+        width: 120px;
+        height: 5px;
+        background: linear-gradient(90deg, transparent, #fff, transparent);
+        margin: 30px auto;
+    }
+
+    .banner-container {
+        height: 320px;
+        overflow: hidden;
+        margin-bottom: 50px;
+    }
+
+    .banner-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .masonry-grid {
+        column-count: 3;
+        column-gap: 20px;
+    }
+
+    .masonry-item {
+        break-inside: avoid;
+        margin-bottom: 20px;
+        border-radius: 16px;
+        overflow: hidden;
+        background: #fff;
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+        transition: transform 0.3s ease;
+    }
+
+    .masonry-item:hover {
+        transform: translateY(-6px);
+    }
+
+    .masonry-item img {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+
+    @media (max-width: 992px) {
+        .masonry-grid {
+            column-count: 2;
+        }
+    }
+
+    @media (max-width: 576px) {
+            .hero-content h1 {
+        font-size: 2.5rem;
+        font-weight: 800;
+        margin-bottom: 25px;
+        text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    }
+        .masonry-grid {
+            column-count: 1;
+        }
+        .Gallery-subheading{
+    font-size:4.5rem;
+}
+
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+ <section class="hero-section">
+        <div class="floating-circle circle-1"></div>
+        <div class="floating-circle circle-2"></div>
+        <div class="floating-circle circle-3"></div>
+
+        <div class="container hero-content">
+            <h1 class="Gallery-subheading">Oil Ghani Machine Gallery & Installations</h1>
+            <div class="hero-divider"></div>
+           
+        </div>
+    </section>
+<!-- BANNER -->
+<!--<div class="banner-container">-->
+<!--    <img src="{% static 'images/aboutbg.jpeg' %}" class="banner-img" alt="About Us">-->
+<!--</div>-->
+
+<!-- GALLERY -->
+<div class="container mb-5">
+    <div class="masonry-grid">
+        {% for img in images %}
+        <div class="masonry-item">
+            <img src="{% static img %}" alt="Gallery Image {{ forloop.counter }}"
+             loading="lazy"
+     decoding="async">
+        </div>
+        {% empty %}
+        <p class="text-center text-muted">No images found.</p>
+        {% endfor %}
+    </div>
+</div>
+
+{% endblock %}

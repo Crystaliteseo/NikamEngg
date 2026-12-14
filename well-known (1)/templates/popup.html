@@ -1,0 +1,235 @@
+{% load static %}
+
+{% load static %}
+
+<div id="contactPopup" class="popup-overlay">
+
+    <div class="popup-box">
+
+        <div class="popup-topbar">
+            <span>Nikam Engineering</span>
+        </div>
+
+        <button type="button" class="popup-close" onclick="closePopup()">
+            &times;
+        </button>
+
+        <div class="popup-content">
+
+            <form method="POST" action="{% url 'contact' %}" class="contact-form">
+                {% csrf_token %}
+
+                <div class="row">
+                    <div class="col-md-12 mb-4">
+                        <label for="popup-first-name">First Name</label>
+                        <input
+                            type="text"
+                            id="popup-first-name"
+                            name="first_name"
+                            class="form-control"
+                            placeholder="Enter your name"
+                            required>
+                    </div>
+                      <div class="col-md-12 mb-4">
+
+                        <label for="popup-phone">
+                            Phone Number
+                        </label>
+
+                        <input
+                            type="tel"
+                            id="popup-phone"
+                            name="phone"
+                            class="form-control"
+                            placeholder="Enter your phone number"
+                            autocomplete="tel"
+                            inputmode="tel"
+                            required>
+
+                    </div>
+                    <div class="col-md-12 mb-4">
+                        <label for="popup-email">Email Address</label>
+                        <input
+                            type="email"
+                            id="popup-email"
+                            name="email"
+                            class="form-control"
+                            placeholder="Enter your email"
+                            required>
+                    </div>
+         
+                    <div class="col-12 mb-4">
+                        <label for="popup-message">Message</label>
+                        <textarea
+                            id="popup-message"
+                            name="message"
+                            class="form-control"
+                            rows="3"
+                            placeholder="Enter your message"
+                            required></textarea>
+                    </div>
+
+                    <div class="col-12">
+                      <button type="submit" class="popup-submit" style="background-color: #0F4796; color: #fff; border: none; padding: 12px 24px; border-radius: 6px;">
+    Send Message
+</button>
+                    </div>
+                </div>
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<style>
+
+.popup-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.65);
+    align-items: center;
+    justify-content: center;
+    z-index: 999999;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.popup-box {
+    position: relative;
+    width: 400px;
+    max-width: 100%;
+    background: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    animation: popupAnimation 0.3s ease;
+}
+
+.popup-topbar {
+    width: 100%;
+    background: #f9b233;
+    padding: 14px 20px;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.popup-topbar span {
+    color: #1e3c72;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.popup-content {
+    position: relative;
+    padding: 30px;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+@keyframes popupAnimation {
+    from {
+        opacity: 0;
+        transform: translateY(-30px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.popup-close {
+    position: absolute;
+    top: 8px;
+    right: 10px;
+    width: 35px;
+    height: 35px;
+    border: none;
+    background: transparent;
+    font-size: 28px;
+    line-height: 30px;
+    color: #0057B8;
+    cursor: pointer;
+    transition: 0.2s;
+    z-index: 2;
+}
+
+.popup-close:hover {
+    color: #000;
+    transform: scale(1.1);
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label,
+.popup-content label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 500;
+    color: #333;
+}
+
+.popup-box input,
+.popup-box textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 15px;
+    outline: none;
+    transition: 0.2s;
+    background: rgba(255, 255, 255, 0.95);
+}
+
+.popup-box input:focus,
+.popup-box textarea:focus {
+    border-color: #1e3c72;
+    box-shadow: 0 0 0 2px rgba(30, 60, 114, 0.1);
+}
+
+.popup-box textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.popup-submit {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    background: #1e3c72;
+    color: white;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.popup-submit:hover {
+    background: #0056b3;
+}
+
+@media (max-width: 500px) {
+    .popup-box {
+        width: 100%;
+    }
+    .popup-content {
+        padding: 25px 20px;
+    }
+    .popup-topbar span {
+        font-size: 18px;
+    }
+}
+
+</style>

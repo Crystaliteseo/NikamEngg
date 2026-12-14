@@ -1,0 +1,687 @@
+{% extends 'index.html' %}
+{% load static %}
+
+{% block extra_css %}
+<title>Oil Machine Manufacturing Facility India | Nikam Engineering
+</title>
+<meta name="description" content="Explore Nikam Engineering's oil machine manufacturing facility in India, equipped for precision production, quality testing and reliable Ghani machinery with expert support."/>
+
+<link rel="canonical" href="https://nikamengineering.com/infrastructure/" />
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<style>
+    /* ===== BODY ===== */
+    body {
+        font-family: 'Poppins', sans-serif;
+        background: #f4f6f9;
+        color: #333;
+        scroll-behavior: smooth;
+    }
+
+     .hero-section {
+        height: 300px;
+        background: linear-gradient(135deg, #2c3e50, #3498db);
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+    }
+
+    .hero-section::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url('https://demonikam.puvsoft.in/static/gallery/admin-ajax%20(38).webp') center/cover;
+        opacity: 0.12;
+    }
+
+    .floating-circle {
+        position: absolute;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.05);
+        animation: float 15s infinite ease-in-out;
+    }
+
+    .circle-1 {
+        width: 350px;
+        height: 350px;
+        top: -100px;
+        right: -100px;
+        animation-delay: 0s;
+    }
+
+    .circle-2 {
+        width: 250px;
+        height: 250px;
+        bottom: -50px;
+        left: -50px;
+        animation-delay: 3s;
+    }
+
+    .circle-3 {
+        width: 150px;
+        height: 150px;
+        top: 50%;
+        left: 10%;
+        animation-delay: 6s;
+    }
+
+    @keyframes float {
+
+        0%,
+        100% {
+            transform: translateY(0) scale(1);
+        }
+
+        50% {
+            transform: translateY(-30px) scale(1.1);
+        }
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+        color: #fff;
+    }
+
+    .hero-content h1 {
+        font-size: 4.5rem;
+        font-weight: 800;
+        margin-bottom: 25px;
+        text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .hero-content p {
+        font-size: 1.4rem;
+        opacity: 0.95;
+        font-weight: 300;
+        max-width: 700px;
+        margin: 0 auto;
+        line-height: 1.8;
+    }
+
+    .hero-divider {
+        width: 120px;
+        height: 5px;
+        background: linear-gradient(90deg, transparent, #fff, transparent);
+        margin: 30px auto;
+    }
+
+
+
+
+    .section-description {
+        font-size: 1rem;
+        margin-bottom: 40px;
+        color: #777;
+    }
+
+   .section-title {
+        font-size: 2rem;
+        margin-bottom: 20px;
+        color: #299ce7;
+        font-weight: 600;
+        text-transform: uppercase;
+        position: relative;
+        /* For the pseudo-element */
+    }
+
+    /* Adding a reduced width border below the section-title */
+    .section-title::after {
+        content: "";
+        position: absolute;
+        width: 20%;
+        /* Adjust this width to make the border thinner */
+        height: 3px;
+        /* The thickness of the border */
+        background-color: #fbb031;
+        /* Border color */
+        bottom: -5px;
+        /* Adjusts the position of the border */
+        left: 50%;
+        /* Centers the border */
+        transform: translateX(-50%);
+        /* Ensures the border is centered */
+    }
+
+    .about-flex {
+        display: flex;
+        align-items: center;
+        gap: 40px;
+        flex-wrap: wrap;
+        /* for mobile responsiveness */
+    }
+
+    .hero {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        height: 90vh;
+        padding: 50px;
+        background: linear-gradient(135deg, #001f7a 0%, #4f69ff 100%);
+        color: #fff;
+        overflow: hidden;
+    }
+
+    .hero-text {
+        flex: 1;
+        min-width: 300px;
+        max-width: 600px;
+        animation: slideInLeft 1s ease forwards;
+    }
+
+    .hero-text h1 {
+        font-size: 3rem;
+        font-weight: 900;
+        margin-bottom: 1rem;
+        line-height: 1.2;
+    }
+
+    .hero-text p {
+        font-size: 1.3rem;
+        font-weight: 500;
+        margin-bottom: 2rem;
+    }
+
+    .hero-img {
+        flex: 1;
+        min-width: 300px;
+        text-align: center;
+        animation: slideInRight 1s ease forwards;
+    }
+
+    .hero-img img {
+        max-width: 100%;
+        border-radius: 20px;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Hero Animations */
+    @keyframes slideInLeft {
+        0% {
+            opacity: 0;
+            transform: translateX(-50px);
+        }
+
+        100% {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+
+    @keyframes slideInRight {
+        0% {
+            opacity: 0;
+            transform: translateX(50px);
+        }
+
+        100% {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+
+    /* ===== DETAILED INTRO ===== */
+    .detailed-text {
+        max-width: 900px;
+        margin: 60px auto;
+        font-size: 1.15rem;
+        font-weight: 500;
+        line-height: 1.8;
+        color: #001f7a;
+        text-align: center;
+        padding: 40px 0;
+    }
+
+    /* ===== CARDS SECTION ===== */
+    .cards-section {
+        padding: 50px 20px;
+        background: #f4f6f9;
+        text-align: center;
+    }
+
+    .cards-section h2 {
+        color: #1f63ee;
+        font-weight: 800;
+        margin-bottom: 30px;
+    }
+
+    .cards-section p {
+        color: #555;
+        font-size: 1.1rem;
+        max-width: 850px;
+
+    }
+
+    .cards-container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 30px;
+    }
+
+    /* ===== INFO CARD ===== */
+    .info-card {
+        position: relative;
+        width: 380px;
+        padding: 25px 25px 30px;
+        border-radius: 25px;
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(15px);
+        -webkit-backdrop-filter: blur(15px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        text-align: center;
+        transition: transform 0.4s ease, box-shadow 0.4s ease, background 0.4s ease;
+        cursor: pointer;
+        overflow: hidden;
+    }
+
+    .info-card:hover {
+        transform: translateY(-10px) scale(1.05);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+        background: rgba(255, 255, 255, 0.25);
+    }
+
+    /* ICONS */
+    .card-icon {
+        width: 100px;
+        height: 100px;
+        margin: 0 auto 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, #001f7a, #4f69ff);
+        border-radius: 50%;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+        transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .info-card:hover .card-icon {
+        transform: scale(1.2) rotate(5deg);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    .card-icon img {
+        width: 50%;
+        height: 50%;
+        object-fit: contain;
+    }
+
+    /* HEADING */
+    .info-card h5 {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #1f63ee;
+        margin-bottom: 25px;
+        position: relative;
+    }
+
+    .info-card h5::after {
+        content: '';
+        position: absolute;
+        width: 60px;
+        height: 3px;
+        background: linear-gradient(90deg, #f0bd66, #fbb031);
+        left: 50%;
+        bottom: -10px;
+        transform: translateX(-50%);
+        border-radius: 2px;
+        transition: width 0.3s ease;
+    }
+
+    .info-card:hover h5::after {
+        width: 90px;
+    }
+
+    /* PARAGRAPH */
+    .info-card p {
+        font-size: 1rem;
+        color: #333;
+        line-height: 1.7;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 992px) {
+        .hero {
+            flex-direction: column-reverse;
+            text-align: center;
+        }
+
+        .hero-text h1 {
+            font-size: 2.5rem;
+        }
+    }
+
+    @media (max-width: 768px) {
+      
+        .info-card {
+            width: 90%;
+        }
+    }
+        .section-title {
+        text-align: center;
+        padding-top:20px;
+        margin-bottom: 20px;
+    }
+
+    .section-title h2 {
+        font-size: 2rem;
+        font-weight: 600;
+        color: #299ce7;
+        position: relative;
+        display: inline-block;
+        padding-bottom: 20px;
+    }
+
+    .section-title h2::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 100px;
+        height: 4px;
+        background: linear-gradient(90deg, #f0bd66, #fbb031);
+    }
+    /* ===== SCROLLABLE IMAGE SECTION ===== */
+/* ===== AUTO SCROLL IMAGE SECTION ===== */
+.image-scroll-section {
+    padding: 60px 20px;
+    background: #ffffff;
+    overflow: hidden;
+}
+
+.image-scroll-section h2 {
+    text-align: center;
+    font-weight: 700;
+    color: #1f63ee;
+    margin-bottom: 40px;
+}
+
+.image-scroll-wrapper {
+    overflow: hidden;
+    position: relative;
+}
+
+.image-scroll-track {
+    display: flex;
+    gap: 25px;
+    width: calc(300px * 10); /* 5 images duplicated = 10 */
+    animation: scrollLeft 25s linear infinite;
+}
+
+.image-scroll-wrapper:hover .image-scroll-track {
+    animation-play-state: paused;
+}
+
+.image-card {
+    width: 300px;
+    flex: 0 0 auto;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    transition: transform 0.4s ease;
+}
+
+.image-card:hover {
+    transform: scale(1.05);
+}
+
+.image-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+/* Animation */ .hero-section {
+        height: 550px;
+        background: linear-gradient(135deg, #2c3e50, #3498db);
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+    }
+
+    .hero-section::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url('https://images.unsplash.com/photo-1581093588401-fbb62a02f120?w=1600') center/cover;
+        opacity: 0.12;
+    }
+
+    .floating-circle {
+        position: absolute;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.05);
+        animation: float 15s infinite ease-in-out;
+    }
+
+    .circle-1 {
+        width: 350px;
+        height: 350px;
+        top: -100px;
+        right: -100px;
+        animation-delay: 0s;
+    }
+
+    .circle-2 {
+        width: 250px;
+        height: 250px;
+        bottom: -50px;
+        left: -50px;
+        animation-delay: 3s;
+    }
+
+    .circle-3 {
+        width: 150px;
+        height: 150px;
+        top: 50%;
+        left: 10%;
+        animation-delay: 6s;
+    }
+
+    @keyframes float {
+
+        0%,
+        100% {
+            transform: translateY(0) scale(1);
+        }
+
+        50% {
+            transform: translateY(-30px) scale(1.1);
+        }
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+        color: #fff;
+    }
+
+    .hero-content h1 {
+        font-size: 4.5rem;
+        font-weight: 800;
+        margin-bottom: 25px;
+        text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .hero-content p {
+        font-size: 1.4rem;
+        opacity: 0.95;
+        font-weight: 300;
+        max-width: 700px;
+        margin: 0 auto;
+        line-height: 1.8;
+    }
+
+    .hero-divider {
+        width: 120px;
+        height: 5px;
+        background: linear-gradient(90deg, transparent, #fff, transparent);
+        margin: 30px auto;
+    }
+
+
+
+
+@keyframes scrollLeft {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}
+      @media (max-width: 768px) {
+            .hero-content h1{
+              font-size: 2.5rem;
+          }
+          }
+
+</style>
+{% endblock %}
+
+{% block content %}
+
+ <section class="hero-section">
+        <div class="floating-circle circle-1"></div>
+        <div class="floating-circle circle-2"></div>
+        <div class="floating-circle circle-3"></div>
+
+        <div class="container hero-content">
+            <h1>Infrastructure</h1>
+            <div class="hero-divider"></div>
+            <p>Leading the way in cold press oil machinery with innovation, quality, and global excellence</p>
+        </div>
+    </section>
+<div class="detailed-text container">
+    <h2 class="section-title">Corporate Office</h2>
+    <p>
+       The Corporate Office of Nikam Engineering Solutions is strategically located at
+Plot No. 18/P/1, Behind SBI Satpur Branch, Sakal Circle, MIDC Satpur, Nashik – 422007, Maharashtra, India.<br/>
+This central location enables smooth coordination between our management, production, service teams, and customers, ensuring efficient communication and prompt support.
+    </p>
+</div>
+<!-- ===== INFRASTRUCTURE GALLERY ===== -->
+<!-- ===== INFRASTRUCTURE GALLERY AUTO SCROLL ===== -->
+<section class="image-scroll-section">
+    <div class="container-fluid">
+        <h2>Our Infrastructure Gallery</h2>
+
+        <div class="image-scroll-wrapper">
+            <div class="image-scroll-track">
+
+                <!-- ORIGINAL IMAGES -->
+                <div class="image-card">
+                    <img src="{% static 'images/oilghani-machine17.webp' %}" alt=""
+                     loading="lazy"
+     decoding="async">
+                </div>
+                <div class="image-card">
+                    <img src="{% static 'images/oilghani-machine18.webp' %}" alt=""
+                     loading="lazy"
+     decoding="async">
+                </div>
+                <div class="image-card">
+                    <img src="{% static 'images/oilghani-machine25.webp' %}" alt=""
+                     loading="lazy"
+     decoding="async">
+                </div>
+                <div class="image-card">
+                    <img src="{% static 'images/oilghani-machine49.webp' %}" alt=""
+                     loading="lazy"
+     decoding="async">
+                </div>
+                <div class="image-card">
+                    <img src="{% static 'images/oilghani-machine56.webp' %}" alt=""
+                     loading="lazy"
+     decoding="async">
+                </div>
+
+                <!-- DUPLICATE SAME IMAGES FOR SMOOTH LOOP -->
+                <div class="image-card">
+                    <img src="{% static 'images/oilghani-machine57.webp' %}" alt=""
+                     loading="lazy"
+     decoding="async">
+                </div>
+                <div class="image-card">
+                    <img src="{% static 'images/oilghani-machine17.webp' %}" alt=""
+                     loading="lazy"
+     decoding="async">
+                </div>
+                <div class="image-card">
+                    <img src="{% static 'images/oilghani-machine18.webp' %}" alt="" loading="lazy"
+     decoding="async"
+     >
+                </div>
+                <div class="image-card">
+                    <img src="{% static 'images/oilghani-machine25.webp' %}" alt=""
+                     loading="lazy"
+     decoding="async">
+                </div>
+                <div class="image-card">
+                    <img src="{% static 'images/oilghani-machine49.webp' %}" alt=""
+                     loading="lazy"
+     decoding="async">
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+<!-- INTRO TEXT -->
+<!--<div class="detailed-text container">-->
+<!--    <p>-->
+<!--        Nikam Engineering is equipped with advanced infrastructure to support high-quality manufacturing.-->
+<!--        Located at Plot No.18/P/1, Behind SBI Satpur Branch, Sakal Circle, MIDC Satpur, Nashik, Maharashtra, India.-->
+<!--    </p>-->
+<!--</div>-->
+
+<!-- CARDS SECTION -->
+<section class="cards-section">
+    <div class="container">
+
+
+        <div class="cards-container">
+
+            <div class="info-card">
+
+                <h5>Advanced Manufacturing & Design Excellence</h5>
+                <p>Our modern manufacturing unit is equipped with CNC machines, heavy-duty fabrication tools, and precision wooden working and metalworking equipment to ensure superior build quality. Supported by a dedicated in-house design and development team using advanced engineering software, we continuously enhance machine performance, efficiency, and durability.</p>
+            </div>
+
+            <div class="info-card">
+
+                <h5>Quality Assurance & Skilled Workforce</h5>
+                <p>Every machine undergoes strict quality control and performance testing to meet reliability, safety, and food-grade standards before dispatch. Our experienced engineers, technicians, and skilled workforce carefully manage manufacturing, assembly, testing, and finishing processes with strong attention to detail.
+                </p>
+            </div>
+
+            <div class="info-card">
+
+                <h5>Efficient Storage & Customer Support</h5>
+                <p>With spacious and well-organized storage and dispatch facilities, we ensure safe handling and timely delivery of machines. Our dedicated customer support and service team works closely with production to provide seamless after-sales assistance, spare parts availability, and ongoing technical guidance.</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<div class="container">
+            <h2 class="section-title">Commitment to Excellence</h2>
+
+        <p class="section-description">Our strong infrastructure reflects our unwavering commitment to quality, innovation, and customer satisfaction. By continuously upgrading our facilities and adopting modern manufacturing practices, we ensure that every machine delivered by Nikam Engineering stands for performance, longevity, and trust.</p>
+<p class="section-description">This comprehensive infrastructure has enabled us to position ourselves as a reliable and leading manufacturer in the oil extraction machinery industry, catering to customers across India and international markets.
+</p>
+        </div>
+{% endblock %}

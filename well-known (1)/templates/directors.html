@@ -1,0 +1,434 @@
+{% extends 'index.html' %}
+{% load static %}
+{% block title %}Director{% endblock %}
+
+{% block extra_css %}
+<title>Directors & Leadership Team | Nikam Engineering</title>
+<meta name="description" content="Meet the directors of Nikam Engineering and learn about the leadership, expertise and vision driving quality Oil Ghani and oil extraction machine manufacturing."/>
+<link rel="canonical" href="https://nikamengineering.com/directors/" />
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<style>
+    body {
+        font-family: 'Poppins', sans-serif;
+        background: #f4f6f9;
+        color: #333;
+    }
+
+  .hero-section {
+        height: 300px;
+        background: linear-gradient(135deg, #2c3e50, #3498db);
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+    }
+
+    .hero-section::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url(https://demonikam.puvsoft.in/static/gallery/admin-ajax%20(38).webp') center/cover;
+        opacity: 0.12;
+    }
+
+    .floating-circle {
+        position: absolute;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.05);
+        animation: float 15s infinite ease-in-out;
+    }
+
+    .circle-1 {
+        width: 350px;
+        height: 350px;
+        top: -100px;
+        right: -100px;
+        animation-delay: 0s;
+    }
+
+    .circle-2 {
+        width: 250px;
+        height: 250px;
+        bottom: -50px;
+        left: -50px;
+        animation-delay: 3s;
+    }
+
+    .circle-3 {
+        width: 150px;
+        height: 150px;
+        top: 50%;
+        left: 10%;
+        animation-delay: 6s;
+    }
+
+    @keyframes float {
+
+        0%,
+        100% {
+            transform: translateY(0) scale(1);
+        }
+
+        50% {
+            transform: translateY(-30px) scale(1.1);
+        }
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+        color: #fff;
+    }
+
+    .hero-content h1 {
+        font-size: 4.5rem;
+        font-weight: 800;
+        margin-bottom: 25px;
+        text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .hero-content p {
+        font-size: 1.4rem;
+        opacity: 0.95;
+        font-weight: 300;
+        max-width: 700px;
+        margin: 0 auto;
+        line-height: 1.8;
+    }
+
+    .hero-divider {
+        width: 120px;
+        height: 5px;
+        background: linear-gradient(90deg, transparent, #fff, transparent);
+        margin: 30px auto;
+    }
+
+
+
+    /* SECTION */
+    .director-glass {
+        padding: 80px 20px;
+    }
+
+    /* MAIN CARD */
+    .director-card {
+        background: linear-gradient(135deg, #061733, #0a1f44);
+        border-radius: 20px;
+        padding: 50px;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
+    }
+
+    /* TEXT */
+    .director-card h2 {
+        font-size: 2.2rem;
+        font-weight: 700;
+        color: #001f7a;
+        margin-bottom: 20px;
+    }
+
+    .director-card p {
+        font-size: 1.05rem;
+        line-height: 1.8;
+        color: #fff;
+        margin-bottom: 15px;
+    }
+
+    .director-card .sign {
+        margin-top: 40px;
+        display: block;
+        font-weight: 700;
+        color: #fbb031;
+    }
+
+    /* IMAGE */
+    .director-image {
+        text-align: center;
+    }
+
+    .director-image img {
+        max-width: 420px;
+        width: 100%;
+        border-radius: 16px;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+    }
+
+    /* MOBILE */
+    @media (max-width: 768px) {
+        .hero-content h1{
+              font-size: 2.5rem;
+          }
+            .director-glass {
+        padding: 80px 0px;
+    }
+        .director-card {
+            padding: 0px;
+            text-align: center;
+        }
+
+        .director-image img {
+            margin-top: 25px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+ <section class="hero-section">
+        <div class="floating-circle circle-1"></div>
+        <div class="floating-circle circle-2"></div>
+        <div class="floating-circle circle-3"></div>
+
+        <div class="container hero-content">
+            <h1>Director</h1>
+            <div class="hero-divider"></div>
+            <p>Leading the way in cold press oil machinery with innovation, quality, and global excellence</p>
+        </div>
+    </section>
+<section class="director-glass">
+    <div class="container-fluid">
+        <div class="director-card">
+            <div class="row align-items-center g-4">
+
+                <!-- TEXT -->
+                <div class="col-lg-7">
+                    <!--<h2>About the Director</h2>-->
+
+                    <p>
+                       I am a mechanical engineer and have traveled to over 
+30 countries, learning that the human heart is kind, 
+hardworking, and full of potential everywhere. 
+Personally, I follow a vegetarian lifestyle, believing
+ that a healthy body is the foundation of a happy life.
+At Nikam Engineering Solutions, I believe true 
+development comes from empowering communities
+ through small-scale machinery. Our Wooden
+ Oil Ghani machines promote holistic wellness and
+ health, blending traditional oil extraction techniques
+ with modern engineering for consistent performance and natural purity.
+                    </p>
+
+                    <p>
+                     Our mission goes beyond manufacturing—we are committed to supporting rural communities, promoting self-reliance, and enabling small-scale entrepreneurs across India and abroad. Every machine we produce reflects our dedication to quality, reliability, and innovation, backed by comprehensive after-sales support.
+
+                    </p>
+
+                    <p>
+                        It is my vision to see Nikam Engineering Solutions remain a trusted and respected name in the oil extraction industry, balancing heritage with modern technology. I invite you to explore our products and join us in creating a healthier, sustainable, and prosperous future.
+                    </p>
+
+                    <span class="sign">— Mr. Chetan Nikam, Director</span>
+                </div>
+
+                <!-- IMAGE -->
+                <div class="col-lg-5 director-image">
+                    <img src="{% static 'images/chetan-nikam.webp' %}" alt="Director"
+                     loading="lazy"
+     decoding="async">
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<style>
+    /* Section Styling with Background Image */
+    .why-choose-us {
+        background-image: url('https://thewebmax.org/constrot/images/background/pic-c-1bg.png');
+        /* Replace with your image URL */
+        background-size: cover;
+        /* Ensure the image covers the section */
+        background-position: center center;
+        /* Center the image */
+        background-repeat: no-repeat;
+        /* Prevent image repetition */
+        padding: 10px 0;
+        /* Add padding for space inside the section */
+    }
+
+    .section-title {
+        font-size: 2.5rem;
+        margin-bottom: 20px;
+        text-align: center;
+        color: #001f7a;
+    }
+
+    .section-description {
+        font-size: 1.2rem;
+        margin-bottom: 40px;
+        color: #777;
+        text-align: justify;
+    }
+
+    .feature-cards {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        /* 4 cards per row on larger screens */
+        gap: 20px;
+        margin-top: 40px;
+    }
+
+    .feature-card {
+        background-color: transparent;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+        text-align: left;
+        transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        /* Align content at the top */
+        position: relative;
+    }
+
+    .feature-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    /* Adding left border to each card */
+    .feature-card::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 5px;
+        /* Width of the left border */
+        background-color: #fbb031;
+        /* Left border color */
+        border-radius: 10px 0 0 10px;
+        /* Rounded top and bottom of the border */
+    }
+
+    /* Icon and Text Alignment */
+    .card-header {
+        display: flex;
+        align-items: center;
+        margin-bottom: 15px;
+    }
+
+    .card-header i {
+        font-size: 3rem;
+        margin-right: 15px;
+        /* Space between icon and text */
+        color: #fbb031;
+        /* Icon color */
+    }
+
+    .card-header h3 {
+        font-size: 1.6rem;
+        color: #333;
+    }
+
+    .feature-card p {
+        font-size: 1rem;
+        color: #666;
+        margin-top: 10px;
+    }
+
+    /* Responsiveness */
+    @media (max-width: 1024px) {
+        .feature-cards {
+            grid-template-columns: repeat(3, 1fr);
+            /* 3 cards per row for tablets */
+        }
+    }
+
+    @media (max-width: 768px) {
+        .feature-cards {
+            grid-template-columns: repeat(2, 1fr);
+            /* 2 cards per row for smaller tablets */
+        }
+
+        .section-title {
+            font-size: 2rem;
+        }
+
+        .section-description {
+            font-size: 1.1rem;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .feature-cards {
+            grid-template-columns: 1fr;
+            /* 1 card per row on mobile */
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+        }
+
+        .section-description {
+            font-size: 1rem;
+        }
+    }
+</style>
+
+<section class="why-choose-us">
+    <div class="container">
+        <h2 class="section-title">My Views for a Healthy & Happy Life</h2>
+
+<p>It is important to remember that life is finite, and the only certainty we have is our eventual departure from this world. To live a long, healthy, and fulfilling life, we must focus on the root causes of disease, which arise from five key factors: our nature, behavior, thinking, mental state, and the quality of our food. When the first four are positive and the food we consume is hygienic and wholesome, anyone can maintain good health throughout life. Adopting a vegetarian lifestyle, if possible, is highly beneficial.</p>
+<p>Money, like blood pressure, must be maintained within a balanced range. Excess leads to complications, while insufficiency creates difficulties. Similarly, the pursuit of unlimited wealth can be harmful, whereas job satisfaction and meaningful work bring true contentment. One should never sacrifice health in the pursuit of money.</p>
+<p>Real happiness comes from living by the principles of truth, transparency, and honesty. Those who wish to understand the essence of life and God may find guidance in Mahatma Gandhi’s works, particularly “Truth itself is God.” Reading Gandhi’s teachings sharpens one’s perspective and provides clarity on how to live a purposeful life. Actions performed selflessly and without personal interest bring the deepest satisfaction, and service to humanity is the highest form of service.<p>
+<p>To achieve genuine happiness, cultivate contentment and use your free time for selfless, humanitarian activities. Focus on addressing the basic needs of people: food, shelter, and clothing. One way to make a meaningful impact is through the development of micro, small, family, or village-level industries, which can generate employment and ensure that more people have access to these essentials.</p>
+<p>By combining ethical living, selfless service, and attention to basic human needs, we can create not only a healthy and happy life for ourselves but also contribute positively to society.
+</p>
+        <!--<div class="feature-cards">-->
+        <!--    <div class="feature-card">-->
+        <!--        <div class="card-header">-->
+        <!--            <i class="fa-solid fa-building"></i>-->
+        <!--            <h3>Life Awareness</h3>-->
+        <!--        </div>-->
+        <!--        <p>Life is not unlimited. Meaningful living matters more than long living.</p>-->
+        <!--    </div>-->
+
+        <!--    <div class="feature-card">-->
+        <!--        <div class="card-header">-->
+        <!--            <i class="fa-solid fa-hammer"></i>-->
+        <!--            <h3>Health Formula</h3>-->
+        <!--        </div>-->
+        <!--        <p>Nature, habits, thinking, food and mental status decide health.</p>-->
+        <!--    </div>-->
+
+        <!--    <div class="feature-card">-->
+        <!--        <div class="card-header">-->
+        <!--            <i class="fa-solid fa-truck-loading"></i>-->
+        <!--            <h3>Work & Health</h3>-->
+        <!--        </div>-->
+        <!--        <p>Never work at the cost of health. Job satisfaction matters.</p>-->
+        <!--    </div>-->
+        <!--    <div class="feature-card">-->
+        <!--        <div class="card-header">-->
+        <!--            <i class="fa-solid fa-cogs"></i>-->
+        <!--            <h3>Money Balance</h3>-->
+        <!--        </div>-->
+        <!--        <p>Money is like blood pressure — balance is peace.</p>-->
+        <!--    </div>-->
+        <!--    <div class="feature-card">-->
+        <!--        <div class="card-header">-->
+        <!--            <i class="fa-solid fa-cogs"></i>-->
+        <!--            <h3>Truth & Honesty</h3>-->
+        <!--        </div>-->
+        <!--        <p>Transparency and honesty lead to real happiness.</p>-->
+        <!--    </div>-->
+        <!--    <div class="feature-card">-->
+        <!--        <div class="card-header">-->
+        <!--            <i class="fa-solid fa-cogs"></i>-->
+        <!--            <h3>Humanitarian Vision</h3>-->
+        <!--        </div>-->
+        <!--        <p>Small industries create employment and dignity.</p>-->
+        <!--    </div>-->
+        <!--</div>-->
+    </div>
+</section>
+{% endblock %}

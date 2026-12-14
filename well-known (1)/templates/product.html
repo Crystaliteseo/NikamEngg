@@ -1,0 +1,921 @@
+
+{% extends 'index.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/about.css' %}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+    --blue-deep:   #0c2d6b;
+    --blue:        #1a4fc4;
+    --blue-mid:    #2563eb;
+    --blue-light:  #3b82f6;
+    --blue-pale:   #eff6ff;
+    --blue-tint:   #dbeafe;
+    --gold:        #f59e0b;
+    --gold-light:  #fbbf24;
+    --gold-pale:   #fffbeb;
+    --gold-tint:   #fef3c7;
+    --white:       #ffffff;
+    --text:        #0f172a;
+    --muted:       #64748b;
+    --border:      #e2e8f0;
+    --card-shadow: 0 8px 40px rgba(37,99,235,0.10);
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: var(--text);
+    background: var(--white);
+    -webkit-font-smoothing: antialiased;
+}
+
+
+.products-hero {
+    min-height: 540px;
+    background:
+        linear-gradient(140deg, rgba(10,30,80,0.92) 0%, rgba(26,79,196,0.88) 60%, rgba(245,158,11,0.15) 100%),
+        url("{% static 'images/ghani-hero.webp' %}") center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+
+.products-hero::before {
+    content: '';
+    position: absolute;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    border: 1px solid rgba(251,191,36,0.15);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+
+.products-hero::after {
+    content: '';
+    position: absolute;
+    width: 900px; height: 900px;
+    border-radius: 50%;
+    border: 1px solid rgba(251,191,36,0.07);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+
+.hero-inner {
+    position: relative;
+    z-index: 2;
+    padding: 0 20px;
+    animation: heroFade 0.9s cubic-bezier(0.16,1,0.3,1) both;
+}
+
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(245,158,11,0.18);
+    border: 1px solid rgba(245,158,11,0.4);
+    color: var(--gold-light);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 7px 18px;
+    border-radius: 100px;
+    margin-bottom: 28px;
+}
+
+.products-hero h1 {
+     font-family: 'Poppins', sans-serif;
+    font-size: clamp(2.8rem, 6vw, 5.5rem);
+    font-weight: 400;
+    color: #fff;
+    line-height: 1.08;
+    letter-spacing: -1.5px;
+    margin-bottom: 18px;
+}
+
+.products-hero h1 em {
+    font-style: italic;
+    color: var(--gold-light);
+}
+
+.hero-divider {
+    width: 56px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    margin: 20px auto;
+    border-radius: 4px;
+}
+
+.products-hero p {
+    color: rgba(255,255,255,0.75);
+    font-size: 1.1rem;
+    font-weight: 300;
+    letter-spacing: 0.3px;
+}
+
+@keyframes heroFade {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+} .hero-section {
+        height: 400px;
+        background: linear-gradient(135deg, #2c3e50, #3498db);
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+    }
+
+    .hero-section::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url('https://images.unsplash.com/photo-1581093588401-fbb62a02f120?w=1600') center/cover;
+        opacity: 0.12;
+    }
+
+    .floating-circle {
+        position: absolute;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.05);
+        animation: float 15s infinite ease-in-out;
+    }
+
+    .circle-1 {
+        width: 350px;
+        height: 350px;
+        top: -100px;
+        right: -100px;
+        animation-delay: 0s;
+    }
+
+    .circle-2 {
+        width: 250px;
+        height: 250px;
+        bottom: -50px;
+        left: -50px;
+        animation-delay: 3s;
+    }
+
+    .circle-3 {
+        width: 150px;
+        height: 150px;
+        top: 50%;
+        left: 10%;
+        animation-delay: 6s;
+    }
+
+    @keyframes float {
+
+        0%,
+        100% {
+            transform: translateY(0) scale(1);
+        }
+
+        50% {
+            transform: translateY(-30px) scale(1.1);
+        }
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+        color: #fff;
+    }
+
+    .hero-content h1 {
+        font-size: 4.5rem;
+        font-weight: 800;
+        margin-bottom: 25px;
+        text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .hero-content p {
+        font-size: 1.4rem;
+        opacity: 0.95;
+        font-weight: 300;
+        max-width: 700px;
+        margin: 0 auto;
+        line-height: 1.8;
+    }
+
+    .hero-divider {
+        width: 120px;
+        height: 5px;
+        background: linear-gradient(90deg, transparent, #fff, transparent);
+        margin: 30px auto;
+    }
+
+
+/* ===== STATS STRIP ===== */
+.stats-strip {
+    background: var(--blue-deep);
+    padding: 0;
+}
+
+.stats-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    divide-color: transparent;
+}
+
+.stat-cell {
+    padding: 32px 20px;
+    text-align: center;
+    border-right: 1px solid rgba(255,255,255,0.08);
+    transition: background 0.3s;
+}
+
+.stat-cell:last-child { border-right: none; }
+.stat-cell:hover { background: rgba(255,255,255,0.04); }
+
+.stat-num {
+    font-family: 'Poppins', sans-serif;
+    font-size: 2.2rem;
+    color: var(--gold-light);
+    line-height: 1;
+    margin-bottom: 6px;
+}
+
+.stat-lbl {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.5);
+    font-weight: 400;
+    letter-spacing: 0.5px;
+}
+
+
+.compare-section {
+    padding: 30px 20px;
+    background: var(--white);
+}
+
+.compare-title-wrap {
+    text-align: center;
+    margin-bottom: 72px;
+}
+
+.compare-title-wrap h2 {
+    font-family: 'Poppins', sans-serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 400;
+    color: var(--blue-deep);
+    letter-spacing: -0.5px;
+    margin-bottom: 12px;
+}
+
+.compare-title-wrap p {
+    color: var(--muted);
+    font-size: 1.05rem;
+    font-weight: 300;
+}
+
+.title-accent {
+    width: 48px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--blue-mid), var(--gold));
+    margin: 14px auto;
+    border-radius: 4px;
+}
+
+.compare-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.machine-card {
+    background: #fff;
+    border: 1.5px solid var(--border);
+    border-radius: 24px;
+    padding: 36px 30px 40px;
+    text-align: center;
+    transition: all 0.4s cubic-bezier(0.16,1,0.3,1);
+    position: relative;
+    overflow: hidden;
+}
+
+.machine-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--blue-mid), var(--blue-light));
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.machine-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 24px 60px rgba(37,99,235,0.13);
+    border-color: var(--blue-light);
+}
+
+.machine-card:hover::before { opacity: 1; }
+
+
+.machine-card.featured {
+    background: linear-gradient(160deg, #f0f5ff 0%, #fff 60%);
+    border: 2px solid var(--blue-mid);
+    box-shadow: 0 20px 60px rgba(37,99,235,0.18);
+}
+
+.machine-card.featured::before { opacity: 1; background: linear-gradient(90deg, var(--blue-mid), var(--gold)); }
+
+.featured-tag {
+    position: absolute;
+    top: 0; left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(135deg, var(--blue-mid), var(--blue-deep));
+    color: #fff;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 6px 22px;
+    border-radius: 0 0 14px 14px;
+}
+
+.machine-svg {
+    width: 160px;
+    height: 160px;
+    margin: 24px auto 20px;
+    display: block;
+    transition: transform 0.5s cubic-bezier(0.16,1,0.3,1);
+    filter: drop-shadow(0 8px 24px rgba(37,99,235,0.15));
+}
+
+.machine-card:hover .machine-svg { transform: translateY(-6px) scale(1.04); }
+
+
+.card-tier {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--blue-light);
+    margin-bottom: 6px;
+}
+
+.machine-card.featured .card-tier { color: var(--gold); }
+
+.machine-card h3 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--blue-deep);
+    margin-bottom: 8px;
+    letter-spacing: -0.3px;
+}
+
+.machine-price {
+    font-size: 0.9rem;
+    color: var(--muted);
+    margin-bottom: 28px;
+}
+
+.machine-price strong {
+      font-family: 'Poppins', sans-serif;
+    font-size: 1.5rem;
+    color: var(--blue-deep);
+    font-weight: 400;
+}
+
+.spec-highlight {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    margin-bottom: 28px;
+}
+
+.spec-hl-item {
+    background: var(--blue-pale);
+    padding: 18px 12px;
+    text-align: center;
+}
+
+.machine-card.featured .spec-hl-item { background: var(--blue-tint); }
+
+.spec-hl-val {
+      font-family: 'Poppins', sans-serif;
+    font-size: 1.4rem;
+    color: var(--blue-deep);
+    font-weight: 400;
+    line-height: 1;
+    margin-bottom: 4px;
+}
+
+.machine-card.featured .spec-hl-val { color: var(--blue-mid); }
+
+.spec-hl-label {
+    font-size: 0.7rem;
+    color: var(--muted);
+    font-weight: 500;
+}
+
+.spec-rows { text-align: left; }
+
+.spec-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    gap: 10px;
+}
+
+.spec-row:last-child { border-bottom: none; }
+
+.spec-key {
+    font-size: 0.8rem;
+    color: var(--muted);
+    font-weight: 400;
+    flex-shrink: 0;
+}
+
+.spec-val {
+    font-size: 0.82rem;
+    color: var(--text);
+    font-weight: 600;
+    text-align: right;
+}
+
+.spec-val.gold { color: var(--gold); }
+.spec-val.blue { color: var(--blue-mid); }
+
+.spec-sub-title {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: var(--blue-mid);
+    padding: 16px 0 6px;
+    border-bottom: 1px solid var(--blue-tint);
+    margin-bottom: 2px;
+}
+
+.machine-card.featured .spec-sub-title { color: var(--gold); border-bottom-color: var(--gold-tint); }
+
+
+.tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 14px;
+    justify-content: center;
+}
+
+.tag {
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 100px;
+    background: var(--blue-pale);
+    color: var(--blue-mid);
+    border: 1px solid var(--blue-tint);
+}
+
+.machine-card.featured .tag {
+    background: var(--gold-pale);
+    color: #92400e;
+    border-color: var(--gold-tint);
+}
+
+
+.card-btn {
+    display: block;
+    width: 100%;
+    margin-top: 28px;
+    padding: 13px 20px;
+    border-radius: 12px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    text-align: center;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.3s;
+    border: 2px solid var(--blue-light);
+    color: var(--blue-mid);
+    background: transparent;
+    letter-spacing: 0.3px;
+}
+
+.card-btn:hover {
+    background: var(--blue-pale);
+    border-color: var(--blue-mid);
+    transform: translateY(-2px);
+}
+
+.card-btn.primary {
+    background: linear-gradient(135deg, var(--blue-mid), var(--blue-deep));
+    color: #fff;
+    border-color: transparent;
+    box-shadow: 0 8px 24px rgba(37,99,235,0.3);
+}
+
+.card-btn.primary:hover {
+    box-shadow: 0 12px 36px rgba(37,99,235,0.45);
+    background: linear-gradient(135deg, var(--blue-light), var(--blue-mid));
+}
+
+
+.banner-section {
+    background: linear-gradient(135deg, var(--blue-deep) 0%, #0f2a6b 50%, var(--blue-deep) 100%);
+    padding: 80px 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+.banner-section::before {
+    content: '';
+    position: absolute;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(245,158,11,0.08) 0%, transparent 70%);
+    top: -200px; right: -200px;
+    pointer-events: none;
+}
+
+.banner-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: center;
+}
+
+.banner-text h3 {
+     font-family: 'Poppins', sans-serif;
+    font-size: clamp(1.8rem, 3vw, 2.8rem);
+    color: #fff;
+    font-weight: 400;
+    line-height: 1.2;
+    margin-bottom: 16px;
+}
+
+.banner-text h3 em {
+    font-style: italic;
+    color: var(--gold-light);
+}
+
+.banner-text p {
+    color: rgba(255,255,255,0.65);
+    font-size: 0.95rem;
+    line-height: 1.8;
+    font-weight: 300;
+}
+
+.banner-feats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.bf {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px;
+    padding: 22px 18px;
+    transition: all 0.3s;
+}
+
+.bf:hover {
+    background: rgba(245,158,11,0.08);
+    border-color: rgba(245,158,11,0.3);
+    transform: translateY(-3px);
+}
+
+.bf-icon { font-size: 1.4rem; margin-bottom: 10px; }
+.bf-name { font-size: 0.85rem; font-weight: 700; color: #fff; margin-bottom: 5px; }
+.bf-desc { font-size: 0.76rem; color: rgba(255,255,255,0.5); line-height: 1.5; }
+
+.reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.8s cubic-bezier(0.16,1,0.3,1), transform 0.8s cubic-bezier(0.16,1,0.3,1);
+}
+
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-d1 { transition-delay: 0.1s; }
+.reveal-d2 { transition-delay: 0.2s; }
+.reveal-d3 { transition-delay: 0.3s; }
+
+
+@media (max-width: 992px) {
+    .compare-grid { grid-template-columns: 1fr; max-width: 520px; }
+    .banner-inner { grid-template-columns: 1fr; gap: 40px; }
+    .stats-inner { grid-template-columns: repeat(2, 1fr); }
+    .stat-cell { border-bottom: 1px solid rgba(255,255,255,0.08); }
+}
+
+@media (max-width: 576px) {
+    .products-hero { min-height: 380px; }
+    .banner-feats { grid-template-columns: 1fr; }
+    .stats-inner { grid-template-columns: repeat(2, 1fr); }
+    .compare-section { padding: 60px 16px; }
+}
+/* ===== MACHINE IMAGE ===== */
+.machine-image {
+    width: 100%;
+    max-width: 360px;     /* controls image size */
+    margin: 0px auto 10px;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #f8f9fb;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+
+.machine-image img {
+    width: 100%;
+    height:260px; ;
+    display: block;
+    object-fit: contain;
+    padding: 10px;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+
+  <section class="hero-section">
+        <div class="floating-circle circle-1"></div>
+        <div class="floating-circle circle-2"></div>
+        <div class="floating-circle circle-3"></div>
+
+        <div class="container hero-content">
+            <h1>Our Product</h1>
+            <div class="hero-divider"></div>
+            <p>Leading the way in cold press oil machinery with innovation, quality, and global excellence</p>
+        </div>
+    </section>
+
+
+ ===== COMPARE ===== 
+<section class="compare-section">
+    <div class="compare-title-wrap reveal">
+        <h2>Compare Our Machines</h2>
+        <div class="title-accent"></div>
+        <p>Engineered for quality. Crafted for scale.</p>
+    </div>
+
+    <div class="compare-grid">
+
+        <div class="machine-card reveal reveal-d1">
+       <div class="machine-image">
+        <img src="{% static 'images/DSC07406(1).webp' %}" 
+             alt="Advanced Wooden Oil Ghani Machine"
+              loading="lazy"
+     decoding="async">
+    </div>
+
+            <h3>Smart Wooden oil ghani machine</h3>
+            <p class="machine-price"><strong>₹3,00,000</strong> + GST + Transport</p>
+
+            <div class="spec-highlight">
+                <div class="spec-hl-item">
+                    <div class="spec-hl-val">12 To 20 Kg</div>
+                    <div class="spec-hl-label">Capacity/Hr</div>
+                </div>
+                <div class="spec-hl-item">
+                    <div class="spec-hl-val">3 HP</div>
+                    <div class="spec-hl-label">Siemens Motor</div>
+                </div>
+            </div>
+
+            <div class="spec-rows">
+                <div class="spec-row"><span class="spec-key">Machine Weight</span><span class="spec-val">580–610 Kg</span></div>
+                 <div class="spec-row"><span class="spec-key">Machine Size</span><span class="spec-val">H4 X L4 X W4 Feet</span></div>
+                <div class="spec-row"><span class="spec-key">Power Saving</span><span class="spec-val gold">2-3 Unit/Hr.  Up to 30%</span></div>
+                <div class="spec-row"><span class="spec-key">Oil Yield</span><span class="spec-val gold">48–85%</span></div>
+                <div class="spec-row"><span class="spec-key">Batch Time</span><span class="spec-val">35–40 Min</span></div>
+                <div class="spec-row"><span class="spec-key">Tray Material</span><span class="spec-val">Jindal SS 304</span></div>
+                <div class="spec-row"><span class="spec-key">Bearings</span><span class="spec-val blue">SKF / FAG</span></div>
+                 <div class="spec-row"><span class="spec-key">Tension Spring</span><span class="spec-val">SS304</span></div>
+                <div class="spec-row"><span class="spec-key">Gear Box</span><span class="spec-val">Reducing & Inline Helical</span></span></div>
+                
+                 <div class="spec-row"><span class="spec-key">Nuts and Bolts</span><span class="spec-val">Ebro/Unbroko High Tension</span></div>
+                <div class="spec-row"><span class="spec-key">Water Tank</span><span class="spec-val">35Liter HDP Water Tank</span></div>
+ <div class="spec-row"><span class="spec-key">Paint</span><span class="spec-val">Powder Coating (Asian/ Burger)</span></div>
+                <div class="spec-sub-title">Electronics & Control</div>
+                 <div class="spec-row"><span class="spec-key">Enclosure</span><span class="spec-val">Rittal Cabinet Inclouser</span></div>
+                 <div class="spec-row"><span class="spec-key">Motor</span><span class="spec-val">3HP-Siemens / Bonfiglioli</span></div>
+                <div class="spec-row"><span class="spec-key">VFD</span><span class="spec-val">Danfoss (Made in Denmark)</span></div>
+                <div class="spec-row"><span class="spec-key">PLC</span><span class="spec-val">Wycom/Omron</span></div>
+                 <div class="spec-row"><span class="spec-key">Switch/Pot</span><span class="spec-val blue">Siemens</span></div>
+                <div class="spec-row"><span class="spec-key">Cable & Wiring </span><span class="spec-val">Polycab / Finolex</span></div>
+               
+                <div class="spec-row"><span class="spec-key">MCB Main Incomer</span><span class="spec-val">L&T</span></div>
+                    <div class="spec-row"><span class="spec-key">RPM Meter</span><span class="spec-val">Selec / Siemens / Multispan</span></div>
+                    <div class="spec-row"><span class="spec-key">Temp Sensor</span><span class="spec-val">Selec / Siemens / Multispan</span></div>
+                    <div class="spec-row"><span class="spec-key">Batch Time Monitor</span><span class="spec-val">Selec / Siemens / Multispan</span></div>
+                     <div class="spec-row"><span class="spec-key">Water Counter</span><span class="spec-val">Selec / Siemens / Multispan</span></div>
+            </div>
+<div class="tag-row">
+                <span class="tag">RPM Meter</span>
+                <span class="tag">Temp Sensor</span>
+                <span class="tag">Batch Timer</span>
+                <span class="tag">Powder Coat</span>
+            </div>
+         
+        </div>
+
+        <div class="machine-card featured reveal reveal-d2">
+               <div class="machine-image">
+        <img src="{% static 'images/DSC07406(1).webp' %}" 
+             alt="Advanced Wooden Oil Ghani Machine"
+              loading="lazy"
+     decoding="async">
+    </div>
+            <div class="card-tier">Advanced</div>
+            <h3>Smart Wooden oil ghani machine</h3>
+            <p class="machine-price"><strong>₹3,25,000</strong> + GST + Transport</p>
+
+            <div class="spec-highlight">
+                <div class="spec-hl-item">
+                    <div class="spec-hl-val">12 To 25 Kg</div>
+                    <div class="spec-hl-label">Capacity/Hr</div>
+                </div>
+                <div class="spec-hl-item">
+                    <div class="spec-hl-val">5 HP</div>
+                    <div class="spec-hl-label">Siemens Motor</div>
+                </div>
+            </div>
+
+             <div class="spec-rows">
+                <div class="spec-row"><span class="spec-key">Machine Weight</span><span class="spec-val">580–610 Kg</span></div>
+                 <div class="spec-row"><span class="spec-key">Machine Size</span><span class="spec-val">H4 X L4 X W4 Feet</span></div>
+                <div class="spec-row"><span class="spec-key">Power Saving</span><span class="spec-val gold">2-3 Unit/Hr.  Up to 30%</span></div>
+                <div class="spec-row"><span class="spec-key">Oil Yield</span><span class="spec-val gold">48–85%</span></div>
+                <div class="spec-row"><span class="spec-key">Batch Time</span><span class="spec-val">35–40 Min</span></div>
+                <div class="spec-row"><span class="spec-key">Tray Material</span><span class="spec-val">Jindal SS 304</span></div>
+                <div class="spec-row"><span class="spec-key">Bearings</span><span class="spec-val blue">SKF / FAG</span></div>
+                 <div class="spec-row"><span class="spec-key">Tension Spring</span><span class="spec-val">SS304</span></div>
+                <div class="spec-row"><span class="spec-key">Gear Box</span><span class="spec-val">Reducing & Inline Helical</span></span></div>
+                
+                 <div class="spec-row"><span class="spec-key">Nuts and Bolts</span><span class="spec-val">Ebro/Unbroko High Tension</span></div>
+                <div class="spec-row"><span class="spec-key">Water Tank</span><span class="spec-val">35Liter HDP Water Tank</span></div>
+ <div class="spec-row"><span class="spec-key">Paint</span><span class="spec-val">Powder Coating (Asian/ Burger)</span></div>
+                <div class="spec-sub-title">Electronics & Control</div>
+                 <div class="spec-row"><span class="spec-key">Enclosure</span><span class="spec-val">Rittal Cabinet Inclouser</span></div>
+                 <div class="spec-row"><span class="spec-key">Motor</span><span class="spec-val">5HP-Siemens / Bonfiglioli</span></div>
+                <div class="spec-row"><span class="spec-key">VFD</span><span class="spec-val">Danfoss (Made in Denmark)</span></div>
+                <div class="spec-row"><span class="spec-key">PLC</span><span class="spec-val">Wycom/Omron</span></div>
+                 <div class="spec-row"><span class="spec-key">Switch/Pot</span><span class="spec-val blue">Siemens</span></div>
+                <div class="spec-row"><span class="spec-key">Cable & Wiring </span><span class="spec-val">Polycab / Finolex</span></div>
+               
+                <div class="spec-row"><span class="spec-key">MCB Main Incomer</span><span class="spec-val">L&T</span></div>
+                    <div class="spec-row"><span class="spec-key">RPM Meter</span><span class="spec-val">Selec / Siemens / Multispan</span></div>
+                    <div class="spec-row"><span class="spec-key">Temp Sensor</span><span class="spec-val">Selec / Siemens / Multispan</span></div>
+                    <div class="spec-row"><span class="spec-key">Batch Time Monitor</span><span class="spec-val">Selec / Siemens / Multispan</span></div>
+                     <div class="spec-row"><span class="spec-key">Water Counter</span><span class="spec-val">Selec / Siemens / Multispan</span></div>
+            </div>
+
+            <div class="tag-row">
+                <span class="tag">RPM Meter</span>
+                <span class="tag">Temp Sensor</span>
+                <span class="tag">Batch Timer</span>
+                <span class="tag">Powder Coat</span>
+            </div>
+
+            <a href="#" class="card-btn primary">Order Now &rarr;</a>
+        </div>
+
+         ===== CARD 3 — FULLY AUTOMATIC ===== 
+        <div class="machine-card reveal reveal-d3">
+                 Machine Image 
+    <div class="machine-image">
+        <img src="{% static 'images/ADVANCE MACHINE 5 HP.webp' %}" 
+             alt="Advanced Wooden Oil Ghani Machine"
+              loading="lazy"
+     decoding="async">
+    </div>
+
+            <h3>Advanced Wooden oil ghani machine</h3>
+            <p class="machine-price"><strong>₹3,60,000</strong> + GST + Transport</p>
+
+            <div class="spec-highlight">
+                <div class="spec-hl-item">
+                    <div class="spec-hl-val">12 To 25 Kg</div>
+                    <div class="spec-hl-label">Capacity/Hr</div>
+                </div>
+                <div class="spec-hl-item">
+                    <div class="spec-hl-val">5 HP</div>
+                    <div class="spec-hl-label">Motor</div>
+                </div>
+            </div>
+  <div class="spec-rows">
+                <div class="spec-row"><span class="spec-key">Machine Weight</span><span class="spec-val">580–610 Kg</span></div>
+                 <div class="spec-row"><span class="spec-key">Machine Size</span><span class="spec-val">H4 X L4 X W4 Feet</span></div>
+                <div class="spec-row"><span class="spec-key">Power Saving</span><span class="spec-val gold">2-3 Unit/Hr.  Up to 30%</span></div>
+                <div class="spec-row"><span class="spec-key">Oil Yield</span><span class="spec-val gold">48–85%</span></div>
+                <div class="spec-row"><span class="spec-key">Batch Time</span><span class="spec-val">35–40 Min</span></div>
+                <div class="spec-row"><span class="spec-key">Tray Material</span><span class="spec-val">Jindal SS 304</span></div>
+                <div class="spec-row"><span class="spec-key">Bearings</span><span class="spec-val blue">SKF / FAG</span></div>
+                 <div class="spec-row"><span class="spec-key">Tension Spring</span><span class="spec-val">SS304</span></div>
+                <div class="spec-row"><span class="spec-key">Gear Box</span><span class="spec-val">Reducing & Inline Helical</span></span></div>
+                
+                 <div class="spec-row"><span class="spec-key">Nuts and Bolts</span><span class="spec-val">Ebro/Unbroko High Tension</span></div>
+                <div class="spec-row"><span class="spec-key">Water Tank</span><span class="spec-val">35Liter HDP Water Tank</span></div>
+ <div class="spec-row"><span class="spec-key">Paint</span><span class="spec-val">Powder Coating (Asian/ Burger)</span></div>
+                <div class="spec-sub-title">Electronics & Control</div>
+                 <div class="spec-row"><span class="spec-key">Enclosure</span><span class="spec-val">Rittal Cabinet Inclouser</span></div>
+                 <div class="spec-row"><span class="spec-key">Motor</span><span class="spec-val">3HP-Siemens / Bonfiglioli</span></div>
+                <div class="spec-row"><span class="spec-key">VFD</span><span class="spec-val">Danfoss (Made in Denmark)</span></div>
+                <div class="spec-row"><span class="spec-key">PLC</span><span class="spec-val">Wycom/Omron</span></div>
+                 <div class="spec-row"><span class="spec-key">Switch/Pot</span><span class="spec-val blue">Siemens</span></div>
+                <div class="spec-row"><span class="spec-key">Cable & Wiring </span><span class="spec-val">Polycab / Finolex</span></div>
+               
+                <div class="spec-row"><span class="spec-key">MCB Main Incomer</span><span class="spec-val">L&T</span></div>
+                    <div class="spec-row"><span class="spec-key">RPM Meter</span><span class="spec-val">Selec / Siemens / Multispan</span></div>
+                    <div class="spec-row"><span class="spec-key">Temp Sensor</span><span class="spec-val">Selec / Siemens / Multispan</span></div>
+                    <div class="spec-row"><span class="spec-key">Batch Time Monitor</span><span class="spec-val">Selec / Siemens / Multispan</span></div>
+                     <div class="spec-row"><span class="spec-key">Water Counter</span><span class="spec-val">Selec / Siemens / Multispan</span></div>
+                       <div class="spec-row"><span class="spec-key">HMI Screen</span><span class="spec-val">10 Inch</span></div>
+                       <div class="spec-row"><span class="spec-key">Auto programing</span><span class="spec-val">14 Types of seed</span></div>
+            </div>
+                   
+            <div class="tag-row">
+                <span class="tag">RPM Meter</span>
+                <span class="tag">Temp Sensor</span>
+                <span class="tag">Batch Timer</span>
+                <span class="tag">Powder Coat</span>
+            </div>
+
+
+        
+        </div>
+
+    </div>
+</section>
+
+ ===== FEATURE BANNER ===== 
+<section class="banner-section reveal">
+    <div class="banner-inner">
+        <div class="banner-text">
+            <h3>Advanced Control.<br><em>Zero Compromise.</em></h3>
+            <p>The Advanced Oil Ghani pairs a Danfoss VFD with a 10-inch touchscreen HMI and Omron PLC — giving operators precise, repeatable control over every batch. Industrial-grade components, consumer-grade simplicity.</p>
+        </div>
+        <div class="banner-feats">
+            <div class="bf">
+                <div class="bf-icon">🖥️</div>
+                <div class="bf-name">10" HMI Display</div>
+                <div class="bf-desc">Full touchscreen with real-time batch monitoring</div>
+            </div>
+            <div class="bf">
+                <div class="bf-icon">⚡</div>
+                <div class="bf-name">Danfoss VFD</div>
+                <div class="bf-desc">Denmark-engineered drive for 30% power savings</div>
+            </div>
+            <div class="bf">
+                <div class="bf-icon">🌡️</div>
+                <div class="bf-name">Temp + RPM Sensors</div>
+                <div class="bf-desc">Live diagnostics for consistent oil quality</div>
+            </div>
+            <div class="bf">
+                <div class="bf-icon">🔩</div>
+                <div class="bf-name">SKF / FAG Bearings</div>
+                <div class="bf-desc">Precision-grade for years of heavy use</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+        }
+    });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+{% endblock %}

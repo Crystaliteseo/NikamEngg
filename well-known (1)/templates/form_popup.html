@@ -1,0 +1,844 @@
+
+<style>
+/* ================= OVERLAY ================= */
+.exit-enquiry-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 999999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    padding: 12px;
+    overflow-y: auto;
+    background: rgba(0, 0, 0, .58);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .3s ease, visibility .3s ease;
+}
+.exit-enquiry-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* ================= MODAL ================= */
+.exit-enquiry-modal {
+    position: relative;
+    width: 100%;
+    max-width: 500px;
+    max-height: 94vh;
+    box-sizing: border-box;
+    padding: 32px 30px 24px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 25px 70px rgba(0, 0, 0, .30);
+    transform: translateY(20px) scale(.98);
+    transition: transform .3s ease;
+}
+.exit-enquiry-overlay.active .exit-enquiry-modal {
+    transform: translateY(0) scale(1);
+}
+
+/* ================= CLOSE ================= */
+.exit-enquiry-close {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #858585;
+    font: 300 30px/30px Arial, sans-serif;
+    cursor: pointer;
+}
+.exit-enquiry-close:hover {
+    color: #222;
+    transform: rotate(90deg);
+}
+
+/* ================= HEADING ================= */
+.exit-enquiry-heading {
+    padding-right: 25px;
+}
+.exit-enquiry-heading h2 {
+    margin: 0;
+    color: #111;
+    font: 700 24px/1.2 Georgia, "Times New Roman", serif;
+}
+.exit-enquiry-heading h3 {
+    margin: 5px 0 0;
+    color: #FBAD1C;
+    font: 700 23px/1.25 Georgia, "Times New Roman", serif;
+}
+
+/* ================= DESCRIPTION ================= */
+.exit-enquiry-description {
+    margin: 17px 0 10px;
+    color: #777;
+    font: 13px/1.5 Arial, sans-serif;
+}
+
+/* ================= REQUIREMENT ================= */
+.exit-requirement {
+    display: block;
+    width: 100%;
+    min-height: 90px;
+    box-sizing: border-box;
+    padding: 11px 13px;
+    border: 2px solid #222;
+    border-radius: 10px;
+    outline: none;
+    resize: vertical;
+    background: #fff;
+    color: #333;
+    font: 15px/1.45 Arial, sans-serif;
+}
+.exit-requirement::placeholder {
+    color: #b9bec5;
+}
+.exit-requirement:focus {
+    border-color: #FBAD1C;
+}
+
+/* ================= CALLBACK ================= */
+.exit-callback-section {
+    margin-top: 20px;
+    max-height: 180px;
+    opacity: 1;
+    overflow: hidden;
+    transition: opacity .25s ease, max-height .3s ease, margin .3s ease;
+}
+.exit-enquiry-modal.form-expanded .exit-callback-section {
+    max-height: 0;
+    margin-top: 0;
+    opacity: 0;
+    pointer-events: none;
+}
+.exit-callback-line {
+    margin: 0 0 12px;
+    color: #999;
+    font: 15px/1.4 Arial, sans-serif;
+}
+.exit-callback-link,
+.exit-call-link {
+    color: #FBAD1C;
+    text-decoration: underline;
+}
+.exit-call-note {
+    margin: -3px 0 0;
+    color: #aaa;
+    font: italic 11px/1.4 Arial, sans-serif;
+}
+
+/* ================= EXTRA FIELDS ================= */
+.exit-extra-fields {
+    display: grid;
+    grid-template-rows: 0fr;
+    margin-top: 0;
+    opacity: 0;
+    visibility: hidden;
+    transition: grid-template-rows .35s ease, opacity .3s ease,
+                visibility .3s ease, margin-top .35s ease;
+}
+.exit-extra-fields-inner {
+    min-height: 0;
+    overflow: hidden;
+}
+.exit-enquiry-modal.form-expanded .exit-extra-fields {
+    grid-template-rows: 1fr;
+    margin-top: 13px;
+    opacity: 1;
+    visibility: visible;
+}
+
+/* ================= LABEL ================= */
+.exit-form-label {
+    display: block;
+    margin: 0 0 7px;
+    color: #888;
+    font: 600 12px/1.4 Arial, sans-serif;
+}
+
+/* ================= PHONE ================= */
+.exit-phone-wrapper {
+    display: flex;
+    width: 100%;
+    height: 43px;
+    box-sizing: border-box;
+    overflow: hidden;
+    border: 1px solid #d8d8d8;
+    border-radius: 10px;
+    background: #f8f8f8;
+}
+.exit-country-code {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 6px;
+    padding: 0 10px;
+    color: #555;
+    font: 14px Arial, sans-serif;
+}
+.exit-india-flag {
+    font-size: 18px;
+    line-height: 1;
+}
+.exit-country-arrow {
+    color: #777;
+    font-size: 10px;
+}
+.exit-phone-input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    box-sizing: border-box;
+    padding: 0 10px;
+    border: 0;
+    outline: none;
+    background: transparent;
+    color: #333;
+    font: 15px Arial, sans-serif;
+}
+.exit-phone-input::placeholder,
+.exit-email-input::placeholder {
+    color: #bfc3c8;
+}
+
+/* ================= WHATSAPP ================= */
+.exit-whatsapp {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+    cursor: pointer;
+    user-select: none;
+}
+.exit-whatsapp input {
+    width: 15px;
+    height: 15px;
+    margin: 0;
+    accent-color: #FBAD1C;
+    flex-shrink: 0;
+}
+.exit-whatsapp-text {
+    color: #999;
+    font: 12px/1.4 Arial, sans-serif;
+}
+
+/* ================= EMAIL ================= */
+.exit-email-input {
+    display: block;
+    width: 100%;
+    height: 43px;
+    box-sizing: border-box;
+    margin-top: 12px;
+    padding: 0 13px;
+    border: 1px solid #d8d8d8;
+    border-radius: 10px;
+    outline: none;
+    background: #f8f8f8;
+    color: #333;
+    font: 15px Arial, sans-serif;
+}
+.exit-email-input:focus {
+    border-color: #FBAD1C;
+}
+
+/* ================= PRIVACY ================= */
+.exit-privacy-text {
+    margin: 5px 0 0;
+    color: #aaa;
+    font: italic 10px/1.5 Arial, sans-serif;
+}
+
+/* ================= CAPTCHA ================= */
+.exit-captcha-wrapper {
+    width: 100%;
+    margin-top: 15px;
+    overflow: visible;
+}
+.exit-captcha-widget {
+    min-height: 0;
+}
+.field-error {
+    display: block;
+    margin-top: 6px;
+    color: #b33131;
+    font: 12px/1.4 Arial, sans-serif;
+}
+
+/* ================= SUBMIT ================= */
+.exit-submit-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 42px;
+    box-sizing: border-box;
+    margin-top: 18px;
+    padding: 10px;
+    border: 0;
+    border-radius: 9px;
+    background: #fbad1c;
+    color: #fff;
+    font: 700 14px Arial, sans-serif;
+    cursor: pointer;
+    transition: background .2s ease, transform .2s ease;
+}
+.exit-submit-button:hover {
+    background: #fbad1c;
+    transform: translateY(-1px);
+}
+.exit-submit-button:disabled {
+    opacity: .7;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* ================= MESSAGES ================= */
+.exit-success-message,
+.exit-error-message {
+    display: none;
+    margin-top: 12px;
+    padding: 10px 11px;
+    border-radius: 6px;
+    font: 12px/1.5 Arial, sans-serif;
+    overflow-wrap: anywhere;
+}
+.exit-success-message {
+    background: #edf8ef;
+    border: 1px solid #c5e4c9;
+    color: #3b7d42;
+}
+.exit-error-message {
+    background: #fff1f1;
+    border: 1px solid #efcaca;
+    color: #b33131;
+}
+
+/* ================= MOBILE ================= */
+@media (max-width: 575px) {
+    .exit-enquiry-overlay {
+        padding: 10px;
+    }
+    .exit-enquiry-modal {
+        max-width: 100%;
+        max-height: 94vh;
+        padding: 29px 20px 22px;
+        border-radius: 8px;
+    }
+    .exit-enquiry-heading h2 {
+        font-size: 21px;
+    }
+    .exit-enquiry-heading h3 {
+        font-size: 20px;
+    }
+    .exit-enquiry-description {
+        margin-top: 15px;
+        font-size: 12px;
+    }
+    .exit-requirement {
+        min-height: 85px;
+        font-size: 14px;
+    }
+    .exit-callback-line {
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 380px) {
+    .exit-enquiry-modal {
+        padding: 26px 15px 20px;
+    }
+    .exit-enquiry-heading h2 {
+        font-size: 19px;
+    }
+    .exit-enquiry-heading h3 {
+        font-size: 18px;
+    }
+    .exit-callback-line {
+        font-size: 13px;
+    }
+    .exit-country-code {
+        gap: 4px;
+        padding: 0 7px;
+        font-size: 13px;
+    }
+    .exit-phone-input,
+    .exit-email-input {
+        font-size: 14px;
+    }
+    .exit-captcha-wrapper {
+        transform: scale(.88);
+        transform-origin: left top;
+        width: 304px;
+        margin-bottom: -8px;
+    }
+}
+</style>
+
+<!-- ================= POPUP HTML ================= -->
+<div class="exit-enquiry-overlay" id="exitEnquiryOverlay">
+    <div class="exit-enquiry-modal" id="exitEnquiryModal">
+
+        <button type="button"
+                class="exit-enquiry-close"
+                id="exitEnquiryClose"
+                aria-label="Close enquiry popup">&times;</button>
+
+        <div class="exit-enquiry-heading">
+            <h2>Looking for the Right Oil Ghani Machine?</h2>
+            <h3>Let's Find Your Perfect Solution!</h3>
+        </div>
+
+        <p class="exit-enquiry-description">
+            Share your requirements and get expert guidance, machine
+            details, and a customised quotation.
+        </p>
+
+        <form id="exitEnquiryForm" method="post">
+            {% csrf_token %}
+
+            <textarea id="exitRequirement"
+                      name="requirement"
+                      class="exit-requirement"
+                      placeholder="Enter your requirement here..."
+                      maxlength="5000"
+                      required></textarea>
+
+            <div class="exit-callback-section" id="exitCallbackSection">
+                <p class="exit-callback-line">
+                    Want a call back?
+                    <a href="tel:+919987703434" class="exit-callback-link">
+                        Click here
+                    </a>
+                </p>
+
+                <p class="exit-callback-line">
+                    In a hurry?
+                    <a href="tel:+919987703434" class="exit-call-link">
+                        Call us now 9987703434
+                    </a>
+                </p>
+
+                <p class="exit-call-note">
+                    *Please keep 0 or +91 before the number you dial
+                </p>
+            </div>
+
+            <div class="exit-extra-fields" id="exitExtraFields">
+                <div class="exit-extra-fields-inner">
+
+                    <label class="exit-form-label" for="exitPhone">
+                        Your contact number
+                    </label>
+
+                    <div class="exit-phone-wrapper">
+                        <div class="exit-country-code">
+                            <span class="exit-india-flag" aria-hidden="true">🇮🇳</span>
+                            <span>+91</span>
+                            <span class="exit-country-arrow" aria-hidden="true">▾</span>
+                        </div>
+
+                        <input type="tel"
+                               id="exitPhone"
+                               name="phone"
+                               class="exit-phone-input"
+                               placeholder="81234 56789"
+                               maxlength="10"
+                               inputmode="numeric"
+                               autocomplete="tel-national"
+                               pattern="[6-9][0-9]{9}"
+                               title="Enter a valid 10-digit Indian mobile number"
+                               required>
+                    </div>
+
+                    <label class="exit-whatsapp" for="exitWhatsapp">
+                        <input type="checkbox"
+                               id="exitWhatsapp"
+                               name="whatsapp"
+                               value="Yes"
+                               required>
+                        <span class="exit-whatsapp-text">
+                            I want to chat over WhatsApp.
+                        </span>
+                    </label>
+
+                    <input type="email"
+                           id="exitEmail"
+                           name="email"
+                           class="exit-email-input"
+                           placeholder="youremail@gmail.com"
+                           autocomplete="email"
+                           maxlength="254"
+                           required>
+
+                    <p class="exit-privacy-text">
+                        Rest assured, your details are secure with us.
+                    </p>
+
+                    <div class="exit-captcha-wrapper">
+                        <!-- CAPTCHA is explicitly rendered by Google. -->
+                        <div id="exitPopupRecaptcha"
+                             class="exit-captcha-widget"></div>
+
+                        <small id="captchaError"
+                               class="field-error"
+                               role="alert"
+                               aria-live="polite"></small>
+                    </div>
+
+                    <button type="submit"
+                            class="exit-submit-button"
+                            id="exitSubmitButton">
+                        Submit
+                    </button>
+
+                    <div id="exitSuccessMessage"
+                         class="exit-success-message"
+                         role="status"
+                         aria-live="polite">
+                        Thank you! We will contact you shortly.
+                    </div>
+
+                    <div id="exitErrorMessage"
+                         class="exit-error-message"
+                         role="alert"
+                         aria-live="polite"></div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+(function () {
+    "use strict";
+
+    const overlay = document.getElementById("exitEnquiryOverlay");
+    const modal = document.getElementById("exitEnquiryModal");
+    const closeButton = document.getElementById("exitEnquiryClose");
+    const form = document.getElementById("exitEnquiryForm");
+    const requirement = document.getElementById("exitRequirement");
+    const phone = document.getElementById("exitPhone");
+    const whatsapp = document.getElementById("exitWhatsapp");
+    const email = document.getElementById("exitEmail");
+    const submitButton = document.getElementById("exitSubmitButton");
+    const successMessage = document.getElementById("exitSuccessMessage");
+    const errorMessage = document.getElementById("exitErrorMessage");
+    const captchaError = document.getElementById("captchaError");
+
+    let captchaWidgetId = null;
+    let submittedSuccessfully = false;
+    let captchaRenderAttempted = false;
+
+    if (
+        !overlay || !modal || !closeButton || !form ||
+        !requirement || !phone || !whatsapp || !email ||
+        !submitButton || !successMessage || !errorMessage
+    ) {
+        console.error("Popup form: required elements are missing.");
+        return;
+    }
+
+    /* Google calls this global function after its API has loaded.
+       The widget is rendered only after the user opens the extra fields. */
+    window.renderPopupCaptcha = function () {
+        const captchaElement = document.getElementById("exitPopupRecaptcha");
+
+        if (
+            !captchaElement ||
+            !window.grecaptcha ||
+            typeof window.grecaptcha.render !== "function" ||
+            captchaWidgetId !== null ||
+            !modal.classList.contains("form-expanded")
+        ) {
+            return;
+        }
+
+        if (captchaRenderAttempted) {
+            return;
+        }
+
+        captchaRenderAttempted = true;
+
+        try {
+            captchaWidgetId = window.grecaptcha.render(
+                captchaElement,
+                {
+                    sitekey: "6LcQdtUtAAAAAJQfoC8CSmg3sn3C75ivftKGqf-f",
+
+                    callback: function () {
+                        if (captchaError) {
+                            captchaError.textContent = "";
+                        }
+                    },
+
+                    "expired-callback": function () {
+                        if (captchaError) {
+                            captchaError.textContent =
+                                "CAPTCHA expired. Please complete it again.";
+                        }
+                    },
+
+                    "error-callback": function () {
+                        if (captchaError) {
+                            captchaError.textContent =
+                                "CAPTCHA could not load. Check your connection and site key.";
+                        }
+                    }
+                }
+            );
+        } catch (error) {
+            captchaRenderAttempted = false;
+            console.error("Google CAPTCHA render error:", error);
+
+            if (captchaError) {
+                captchaError.textContent =
+                    "CAPTCHA could not load. Please refresh and try again.";
+            }
+        }
+    };
+
+    /* Open popup after three seconds. */
+    window.setTimeout(function () {
+        overlay.classList.add("active");
+    }, 3000);
+
+    function closePopup() {
+        overlay.classList.remove("active");
+    }
+
+    closeButton.addEventListener("click", closePopup);
+
+    overlay.addEventListener("click", function (event) {
+        if (event.target === overlay) {
+            closePopup();
+        }
+    });
+
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && overlay.classList.contains("active")) {
+            closePopup();
+        }
+    });
+
+    function showError(message) {
+        errorMessage.textContent = message;
+        errorMessage.style.display = "block";
+        successMessage.style.display = "none";
+    }
+
+    function clearMessages() {
+        errorMessage.textContent = "";
+        errorMessage.style.display = "none";
+        successMessage.style.display = "none";
+
+        if (captchaError) {
+            captchaError.textContent = "";
+        }
+    }
+
+    function resetCaptcha() {
+        if (
+            window.grecaptcha &&
+            captchaWidgetId !== null &&
+            typeof window.grecaptcha.reset === "function"
+        ) {
+            window.grecaptcha.reset(captchaWidgetId);
+        }
+    }
+
+    /* Expand the form and render the CAPTCHA when needed. */
+    requirement.addEventListener("input", function () {
+        const hasRequirement = this.value.trim().length > 0;
+
+        modal.classList.toggle("form-expanded", hasRequirement);
+
+        if (hasRequirement) {
+            window.renderPopupCaptcha();
+        } else {
+            clearMessages();
+        }
+    });
+
+    /* Allow digits only in the mobile field. */
+    phone.addEventListener("input", function () {
+        this.value = this.value.replace(/[^0-9]/g, "").slice(0, 10);
+    });
+
+    phone.addEventListener("paste", function (event) {
+        event.preventDefault();
+
+        const clipboard = event.clipboardData || window.clipboardData;
+        const pasted = clipboard ? clipboard.getData("text") : "";
+
+        phone.value = pasted.replace(/[^0-9]/g, "").slice(0, 10);
+    });
+
+    form.addEventListener("submit", async function (event) {
+        event.preventDefault();
+        clearMessages();
+
+        if (submittedSuccessfully) {
+            return;
+        }
+
+        const message = requirement.value.trim();
+        const phoneNumber = phone.value.trim();
+        const emailValue = email.value.trim();
+
+        if (!message) {
+            showError("Please enter your requirement.");
+            requirement.focus();
+            return;
+        }
+
+        if (message.length > 5000) {
+            showError("Your requirement is too long.");
+            requirement.focus();
+            return;
+        }
+
+        if (!/^[6-9][0-9]{9}$/.test(phoneNumber)) {
+            showError("Please enter a valid 10-digit Indian mobile number.");
+            phone.focus();
+            return;
+        }
+
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailValue)) {
+            showError("Please enter a valid email address.");
+            email.focus();
+            return;
+        }
+
+        if (!whatsapp.checked) {
+            showError("Please confirm WhatsApp contact.");
+            whatsapp.focus();
+            return;
+        }
+
+        /* Read the token from this exact CAPTCHA widget. */
+        if (
+            !window.grecaptcha ||
+            typeof window.grecaptcha.getResponse !== "function" ||
+            captchaWidgetId === null
+        ) {
+            showError("CAPTCHA is loading. Please wait a moment and try again.");
+            window.renderPopupCaptcha();
+            return;
+        }
+
+        const captchaToken = window.grecaptcha.getResponse(captchaWidgetId);
+
+        if (!captchaToken) {
+            if (captchaError) {
+                captchaError.textContent =
+                    "Please complete the CAPTCHA verification.";
+            }
+            showError("Please complete the CAPTCHA verification.");
+            return;
+        }
+
+        const csrfInput = form.querySelector(
+            'input[name="csrfmiddlewaretoken"]'
+        );
+
+        if (!csrfInput || !csrfInput.value) {
+            showError("Security token is missing. Refresh the page and try again.");
+            return;
+        }
+
+        submitButton.disabled = true;
+        submitButton.textContent = "Sending...";
+
+        try {
+            const formData = new FormData(form);
+
+            formData.set("requirement", message);
+            formData.set("phone", phoneNumber);
+            formData.set("email", emailValue);
+            formData.set("whatsapp", "Yes");
+            formData.set("g-recaptcha-response", captchaToken);
+
+            const response = await fetch("{% url 'form_popup' %}", {
+                method: "POST",
+                body: formData,
+                credentials: "same-origin",
+                headers: {
+                    "X-CSRFToken": csrfInput.value,
+                    "X-Requested-With": "XMLHttpRequest"
+                }
+            });
+
+            const result = (await response.text()).trim();
+
+            console.log(
+                "Django popup response:",
+                response.status,
+                result
+            );
+
+            if (!response.ok) {
+                throw new Error(
+                    result || "The server could not process your enquiry."
+                );
+            }
+
+            if (result.toLowerCase() !== "success") {
+                throw new Error(
+                    result || "The server did not confirm the enquiry."
+                );
+            }
+
+            submittedSuccessfully = true;
+
+            successMessage.textContent =
+                "Thank you! Your enquiry has been sent successfully.";
+            successMessage.style.display = "block";
+            errorMessage.style.display = "none";
+
+            /* Keep the expanded form visible so the success message remains visible. */
+            form.reset();
+            modal.classList.add("form-expanded");
+
+            submitButton.textContent = "Submitted";
+            submitButton.disabled = true;
+
+            resetCaptcha();
+
+        } catch (error) {
+            console.error("Popup form submission failed:", error);
+
+            let errorText = error && error.message
+                ? error.message
+                : "Unable to send your enquiry. Please try again.";
+
+            if (errorText.length > 300 || /<html[\s>]/i.test(errorText)) {
+                errorText =
+                    "The server could not process the enquiry. Check the Django error log.";
+            }
+
+            showError(errorText);
+            resetCaptcha();
+
+            submitButton.disabled = false;
+            submitButton.textContent = "Submit";
+        }
+    });
+})();
+</script>
+
+<!-- Include this Google API script exactly once on the page. -->
+<script
+    src="https://www.google.com/recaptcha/api.js?onload=renderPopupCaptcha&render=explicit"
+    async
+    defer>
+</script>

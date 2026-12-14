@@ -1,0 +1,39 @@
+# # DO NOT REMOVE. CLOUDLINUX PASSENGER CONFIGURATION BEGIN
+# PassengerAppRoot "/home/puvsczhq/nikamengineering.com"
+# PassengerBaseURI "/"
+# PassengerPython "/home/puvsczhq/virtualenv/nikamengineering.com/3.6/bin/python"
+# # DO NOT REMOVE. CLOUDLINUX PASSENGER CONFIGURATION END
+# Redirect 301 /lakdi-ghani-machine-price-in-maharashtra/ https://nikamengineering.com/wooden-ghani-machine-price/
+# Redirect 301 /lakdi-ghani-machine-price-in-maharashtra-what-you-need-to-know-before-you-buy/ https://nikamengineering.com/wooden-ghani-machine-price/
+# ==========================================================
+# CLOUDLINUX PASSENGER CONFIGURATION
+# ==========================================================
+
+PassengerAppRoot "/home/puvsczhq/nikamengineering.com"
+PassengerBaseURI "/"
+PassengerPython "/home/puvsczhq/virtualenv/nikamengineering.com/3.6/bin/python"
+
+# ==========================================================
+# 301 REDIRECTS
+# ==========================================================
+
+Redirect 301 /lakdi-ghani-machine-price-in-maharashtra/ https://nikamengineering.com/wooden-ghani-machine-price/
+
+Redirect 301 /lakdi-ghani-machine-price-in-maharashtra-what-you-need-to-know-before-you-buy/ https://nikamengineering.com/wooden-ghani-machine-price/
+
+Redirect 301 /wooden-ghani-machine-price/ https://nikamengineering.com/oil-ghani-machine-price-in-india/
+
+Redirect 301 /ghani-machine-price-guide-nikam-engineering/ https://nikamengineering.com/oil-ghani-machine-price-in-india/
+# ==========================================================
+# SECURITY HEADERS
+# ==========================================================
+
+<IfModule mod_headers.c>
+
+    Header always set Content-Security-Policy "default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' https: data: blob:; font-src 'self' https: data:; connect-src 'self' https:; frame-src 'self' https:; object-src 'none'; base-uri 'self'; form-action 'self' https:"
+
+    Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+
+</IfModule>

@@ -1,0 +1,733 @@
+{% extends 'index.html' %}
+{% load static %}
+{% block extra_css %}
+<title>Why Choose Nikam Engineering for Oil Ghani Machines?</title>
+<meta name="description" content="Discover why businesses choose Nikam Engineering Solutions for quality Oil Ghani machines, reliable manufacturing, expert guidance and dependable after-sales support."/>
+
+
+<link rel="canonical" href="https://nikamengineering.com/why-choose-us/" />
+
+
+
+<link rel="stylesheet" href="{% static 'css/global.css' %}">
+{% endblock %}
+{% block content %}
+
+<style>
+    * {
+        font-family: 'Poppins', sans-serif;
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        background: #f8f9fa;
+        overflow-x: hidden;
+    }
+
+    /* ================= HERO SECTION ================= */
+    .hero-section {
+        height: 300px;
+        background: linear-gradient(135deg, #2c3e50, #3498db);
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+    }
+
+    .hero-section::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url('https://demonikam.puvsoft.in/static/gallery/admin-ajax%20(38).webp') center/cover;
+        opacity: 0.12;
+    }
+
+    .floating-circle {
+        position: absolute;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.05);
+        animation: float 15s infinite ease-in-out;
+    }
+
+    .circle-1 {
+        width: 350px;
+        height: 350px;
+        top: -100px;
+        right: -100px;
+        animation-delay: 0s;
+    }
+
+    .circle-2 {
+        width: 250px;
+        height: 250px;
+        bottom: -50px;
+        left: -50px;
+        animation-delay: 3s;
+    }
+
+    .circle-3 {
+        width: 150px;
+        height: 150px;
+        top: 50%;
+        left: 10%;
+        animation-delay: 6s;
+    }
+
+    @keyframes float {
+
+        0%,
+        100% {
+            transform: translateY(0) scale(1);
+        }
+
+        50% {
+            transform: translateY(-30px) scale(1.1);
+        }
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+        color: #fff;
+    }
+
+    .hero-content h1 {
+        font-size: 4.5rem;
+        font-weight: 800;
+        margin-bottom: 25px;
+        text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .hero-content p {
+        font-size: 1.4rem;
+        opacity: 0.95;
+        font-weight: 300;
+        max-width: 700px;
+        margin: 0 auto;
+        line-height: 1.8;
+    }
+
+    .hero-divider {
+        width: 120px;
+        height: 5px;
+        background: linear-gradient(90deg, transparent, #fff, transparent);
+        margin: 30px auto;
+    }
+
+    /* ================= BELIEF SECTION ================= */
+    .belief-section {
+        padding: 100px 0;
+        background: #ffffff;
+        position: relative;
+    }
+
+    .belief-card {
+        background: linear-gradient(145deg, #ffffff, #f8f9fa);
+        border-radius: 25px;
+        padding: 60px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+        border: 2px solid rgba(52, 152, 219, 0.15);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .belief-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 6px;
+        background: linear-gradient(90deg, #3498db, #2980b9, #3498db);
+        background-size: 200% 100%;
+        animation: gradientShift 3s ease infinite;
+    }
+
+    @keyframes gradientShift {
+
+        0%,
+        100% {
+            background-position: 0% 50%;
+        }
+
+        50% {
+            background-position: 100% 50%;
+        }
+    }
+
+    .quote-icon {
+        font-size: 4rem;
+        color: rgba(52, 152, 219, 0.2);
+        margin-bottom: 20px;
+    }
+
+    .belief-card h3 {
+        font-size: 2rem;
+        color: #fbb031;
+        font-weight: 700;
+        margin-bottom: 30px;
+    }
+
+    .belief-card p {
+        font-size: 1.2rem;
+        line-height: 2;
+        color: #555;
+        font-style: italic;
+    }
+
+    .belief-card strong {
+        color: #3498db;
+    }
+
+    /* ================= INFO SECTIONS ================= */
+    .info-section {
+        padding: 100px 0;
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    }
+
+    .info-section:nth-of-type(even) {
+        background: #ffffff;
+    }
+
+    .section-title {
+        text-align: center;
+        margin-bottom: 60px;
+    }
+
+
+    .section-title h2 {
+        font-size: 2rem;
+        font-weight: 600;
+        color: #299ce7;
+        position: relative;
+        display: inline-block;
+        padding-bottom: 20px;
+    }
+
+    .section-title h2::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 100px;
+        height: 4px;
+        background: linear-gradient(90deg, #f0bd66, #fbb031);
+    }
+
+
+    .section-title p {
+        font-size: 1.15rem;
+        color: #7f8c8d;
+        max-width: 800px;
+        margin: 0 auto;
+        line-height: 1.8;
+    }
+
+    .info-box {
+        background: #ffffff;
+        border-radius: 20px;
+        padding: 50px 40px;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+        height: 100%;
+        transition: all 0.4s;
+        border: 2px solid transparent;
+    }
+
+    .info-box:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 25px 60px rgba(52, 152, 219, 0.2);
+        border-color: rgba(52, 152, 219, 0.3);
+    }
+
+    .info-icon {
+        width: 90px;
+        height: 90px;
+        background: linear-gradient(135deg, #3498db, #2980b9);
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 30px;
+        box-shadow: 0 10px 30px rgba(52, 152, 219, 0.3);
+        transition: all 0.4s;
+    }
+
+    .info-box:hover .info-icon {
+        transform: rotateY(360deg);
+    }
+
+    .info-icon i {
+        font-size: 40px;
+        color: #ffffff;
+    }
+
+    .info-box h4 {
+        font-size: 1.6rem;
+        color: #2c3e50;
+        font-weight: 700;
+        margin-bottom: 20px;
+    }
+
+    .info-box p {
+        font-size: 1.05rem;
+        color: #7f8c8d;
+        line-height: 1.9;
+        margin: 0;
+    }
+
+    .choose-section {
+        padding: 100px 0;
+        background: linear-gradient(135deg, #2c3e50, #3498db);
+        color: #ffffff;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .choose-section::before,
+    .choose-section::after {
+        content: '';
+        position: absolute;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.03);
+    }
+
+    .choose-section::before {
+        width: 500px;
+        height: 500px;
+        top: -200px;
+        right: -200px;
+    }
+
+    .choose-section::after {
+        width: 400px;
+        height: 400px;
+        bottom: -150px;
+        left: -150px;
+    }
+
+
+
+    /* ================= GLOBAL PRESENCE ================= */
+    .global-section {
+        padding: 100px 0;
+        background: #ffffff;
+    }
+
+    .world-map {
+        text-align: center;
+        margin-top: 50px;
+    }
+
+    .region-badges {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+        margin-top: 40px;
+    }
+
+    .region-badge {
+        background: linear-gradient(145deg, #ffffff, #f8f9fa);
+        border: 2px solid rgba(52, 152, 219, 0.2);
+        padding: 20px 35px;
+        border-radius: 50px;
+        font-weight: 600;
+        color: #2c3e50;
+        font-size: 1.1rem;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+        transition: all 0.3s;
+    }
+
+    .region-badge:hover {
+        background: linear-gradient(135deg, #3498db, #2980b9);
+        color: #ffffff;
+        transform: translateY(-5px);
+        box-shadow: 0 15px 40px rgba(52, 152, 219, 0.3);
+    }
+
+    .region-badge i {
+        margin-right: 10px;
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 992px) {
+        .hero-content h1 {
+            font-size: 3rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.2rem;
+        }
+
+        .belief-card {
+            padding: 40px 30px;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .hero-content h1 {
+            font-size: 2.5rem;
+        }
+
+        .hero-content p {
+            font-size: 1.1rem;
+        }
+
+        .belief-card h3 {
+            font-size: 1.2rem;
+        }
+
+        .section-header h2 {
+            font-size: 2rem;
+        }
+
+        .choose-item {
+            margin-bottom: 15px;
+        }
+    }
+</style>
+
+
+    <!-- ================= HERO SECTION ================= -->
+    <section class="hero-section">
+        <div class="floating-circle circle-1"></div>
+        <div class="floating-circle circle-2"></div>
+        <div class="floating-circle circle-3"></div>
+
+        <div class="container hero-content">
+            <h1>Why Choose Us?</h1>
+            <div class="hero-divider"></div>
+            <p>Leading the way in cold press oil machinery with innovation, quality, and global excellence</p>
+        </div>
+    </section>
+
+    <!-- ================= BELIEF SECTION ================= -->
+    <section class="belief-section">
+        <div class="container">
+            <div class="belief-card">
+                <div class="quote-icon">
+                    <i class="fas fa-quote-left"></i>
+                </div>
+                <h3>We truly believe that...</h3>
+                <p>
+                    As people around the world shift toward a farm-fresh lifestyle and reduce their dependence on packaged food products, our customer base has grown dramatically. We are now catering to customers in the<strong> United States </strong>and several parts of<strong> Europe</strong>, including Italy. In the Southern Hemisphere, we serve parts of <strong>Africa</strong>, selected cities in <strong>Saudi Arabia</strong>, and <strong>Uzbekistan</strong>, along with proudly serving our homeland and customers all across<strong> India.</strong>
+                    <!--<strong>United States</strong>, and sections of <strong>Europe</strong> including Italy, France, and-->
+                    <!--Amsterdam,-->
+                    <!--and in the southern hemisphere we cater to parts of <strong>Africa</strong>, select cities in-->
+                    <!--<strong>Australia</strong> and <strong>New Zealand</strong>, along with catering to our homeland,-->
+                    <!--the <strong>Indian audience</strong>.-->
+                </p>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="info-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Cold-Pressed Oil Machinery – The Way of the Future</h2>
+                <p>Advanced technology meeting traditional values</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="info-box">
+                        <div class="info-icon">
+                            <i class="fas fa-seedling"></i>
+                        </div>
+                        <h4>Organic Awareness</h4>
+                        <p>
+                            As people are becoming more aware of the organic nutritional values of food, cold press oil
+                            machines
+                            have become the norm in health-conscious communities worldwide.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="info-box">
+                        <div class="info-icon">
+                            <i class="fas fa-compress-arrows-alt"></i>
+                        </div>
+                        <h4>External Pressure</h4>
+                        <p>
+                            Cold Press Oil Machines use external pressure to extract oil from the seeds while
+                            maintaining a strong
+                            hold on the aroma and the taste, preserving natural properties.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="info-box">
+                        <div class="info-icon">
+                            <i class="fas fa-tools"></i>
+                        </div>
+                        <h4>Easy Maintenance</h4>
+                        <p>
+                            The size and maintenance of the machinery make it easy to store, operate, and service,
+                            ensuring
+                            long-term reliability for your business operations.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="info-box">
+                        <div class="info-icon">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                        <h4>Natural Purity</h4>
+                        <p>
+                            Cold Press Oils in their natural state provide exceptional health benefits as this oil's
+                            internal
+                            structure is not damaged using heat or any other chemicals. The purity and aroma of oils are
+                            maintained
+                            with almost no external interference.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="info-box">
+                        <div class="info-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <h4>Health & Wellness</h4>
+                        <p>
+                            These machines do not create any unnecessary disturbance to the structural properties of
+                            oil, hence
+                            enhancing flavor and inducing the health benefits of purity. Maintaining nutritional values
+                            while
+                            delivering superior taste.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="global-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Why Our Wooden Cold Press Oil is Gaining Popularity</h2>
+                <p>Cold-pressed oils retain their natural structure, nutrients, and aroma because no heat or chemicals are used during extraction. This ensures maximum purity, flavor, and health benefits, making them a preferred choice for health-conscious consumers.</p>
+            </div>
+
+            <!--<div class="region-badges">-->
+            <!--    <div class="region-badge">-->
+            <!--        <i class="fas fa-map-marker-alt"></i> United States-->
+            <!--    </div>-->
+            <!--    <div class="region-badge">-->
+            <!--        <i class="fas fa-map-marker-alt"></i> Italy-->
+            <!--    </div>-->
+            <!--    <div class="region-badge">-->
+            <!--        <i class="fas fa-map-marker-alt"></i> France-->
+            <!--    </div>-->
+            <!--    <div class="region-badge">-->
+            <!--        <i class="fas fa-map-marker-alt"></i> Netherlands-->
+            <!--    </div>-->
+            <!--    <div class="region-badge">-->
+            <!--        <i class="fas fa-map-marker-alt"></i> Africa-->
+            <!--    </div>-->
+            <!--    <div class="region-badge">-->
+            <!--        <i class="fas fa-map-marker-alt"></i> Australia-->
+            <!--    </div>-->
+            <!--    <div class="region-badge">-->
+            <!--        <i class="fas fa-map-marker-alt"></i> New Zealand-->
+            <!--    </div>-->
+            <!--    <div class="region-badge">-->
+            <!--        <i class="fas fa-map-marker-alt"></i> India-->
+            <!--    </div>-->
+            <!--</div>-->
+        </div>
+    </section>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <section class="choose-section">
+        <div class="container">
+            <div class="section-header text-center">
+                <h2 style="color: #fff; ">Why Choose Nikam Engineering Solutions?</h2>
+                <p style="color: rgba(255,255,255,0.9);">
+                    At Nikam Engineering Solutions, we take pride in being a leading manufacturer of Wooden Oil Ghani
+                    Machines
+                    and Cold Press Oil Machinery
+                </p>
+            </div>
+
+            <div class="choose-grid">
+                <div class="row g-4 d-flex">
+                    <!-- Card 1 -->
+                    <div class="col-lg-4 col-md-6 d-flex">
+                        <div class="service-card active">
+                            <div class="icon"><i class="fas fa-certificate"></i></div>
+                            <h3>ISO 9001:2015 Certified Company</h3>
+                            <p>We adhere to strict quality standards and best manufacturing practices, ensuring durable
+                                and
+                                high-performance machines.</p>
+                        </div>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="col-lg-4 col-md-6 d-flex">
+                        <div class="service-card active">
+                            <div class="icon"><i class="fas fa-award"></i></div>
+                            <h3>Expertise & Experience</h3>
+                            <p>With years of experience, we have developed a deep understanding of oil extraction
+                                processes,
+                                allowing us to design efficient, easy-to-use, and high-yield machinery.</p>
+                        </div>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="col-lg-4 col-md-6 d-flex">
+                        <div class="service-card active">
+                            <div class="icon"><i class="fas fa-cogs"></i></div>
+                            <h3>Wide Range of Oil Extraction Solutions</h3>
+                            <p>Our machines can process multiple seeds, including groundnut, sesame, coconut, mustard,
+                                flaxseed, castor, sunflower, and more.</p>
+                        </div>
+                    </div>
+
+                    <!-- Card 4 -->
+                    <div class="col-lg-4 col-md-6 d-flex">
+                        <div class="service-card active">
+                            <div class="icon"><i class="fas fa-globe-americas"></i></div>
+                            <h3>International Presence</h3>
+                            <p>We serve clients not only in India but also in the USA, Europe, Australia, New Zealand,
+                                and
+                                Africa, ensuring global recognition.</p>
+                        </div>
+                    </div>
+
+                    <!-- Card 5 -->
+                    <div class="col-lg-4 col-md-6 d-flex">
+                        <div class="service-card active">
+                            <div class="icon"><i class="fas fa-users"></i></div>
+                            <h3>Customer-Centric Approach</h3>
+                            <p>We prioritize customer satisfaction with comprehensive support, maintenance services,
+                                spare
+                                parts availability, and quick response times.</p>
+                        </div>
+                    </div>
+
+                    <!-- Card 6 -->
+                    <div class="col-lg-4 col-md-6 d-flex">
+                        <div class="service-card active">
+                            <div class="icon"><i class="fas fa-leaf"></i></div>
+                            <h3>Sustainable & Chemical-Free Processing</h3>
+                            <p>Our cold press oil machines are designed to produce pure, natural, and chemical-free
+                                oils,
+                                promoting health-conscious and sustainable food processing.</p>
+                        </div>
+                    </div>
+
+                    <!-- Card 7 -->
+                    <div class="col-lg-4 col-md-6 d-flex">
+                        <div class="service-card active">
+                            <div class="icon"><i class="fas fa-female"></i></div>
+                            <h3>Women & Small Entrepreneurs Empowerment</h3>
+                            <p>We encourage small-scale enterprises and provide easy-to-use technology for women
+                                entrepreneurs and rural industries.</p>
+                        </div>
+                    </div>
+
+                    <!-- Card 8 -->
+                    <div class="col-lg-4 col-md-6 d-flex">
+                        <div class="service-card active">
+                            <div class="icon"><i class="fas fa-lightbulb"></i></div>
+                            <h3>Innovation & Customization</h3>
+                            <p>We continuously innovate to develop cost-effective, high-performance machines and also
+                                offer
+                                customized solutions to meet specific business needs.</p>
+                        </div>
+                    </div>
+
+                    <!-- Card 9 -->
+                    <div class="col-lg-4 col-md-6 d-flex">
+                        <div class="service-card active">
+                            <div class="icon"><i class="fas fa-headset"></i></div>
+                            <h3>Strong After-Sales Service</h3>
+                            <p>Our commitment doesn't end at sales – we ensure on-time delivery, hassle-free
+                                maintenance,
+                                and expert technical support.</p>
+                        </div>
+                    </div>
+                </div> <!-- /.row -->
+            </div> <!-- /.choose-grid -->
+        </div> <!-- /.container -->
+    </section>
+
+    <style>
+        /* CARD STYLES */
+        .service-card {
+            background: #ffffff;
+            padding: 40px 30px;
+            border-radius: 10px;
+            transition: all 0.35s ease;
+            border-left: 4px solid transparent;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            flex: 1;
+            /* Make all cards equal height */
+        }
+
+        /* ICON */
+        .service-card .icon {
+            font-size: 40px;
+            margin-bottom: 20px;
+            color: #fbb003;
+            /* Updated icon color */
+            transition: color 0.3s;
+        }
+
+        /* CARD HOVER */
+        .service-card:hover,
+        .service-card.active {
+            background: #ffffff;
+            border-left: 4px solid #fbb031;
+            transform: translateY(-8px);
+            box-shadow: 0 20px 50px rgba(249, 115, 22, 0.25);
+        }
+
+        /* TITLE */
+        .service-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: #2c3e50;
+            font-weight: 700;
+        }
+
+        /* TEXT */
+        .service-card p {
+            font-size: 0.95rem;
+            color: #666;
+            line-height: 1.6;
+        }
+
+
+        /* RESPONSIVE */
+        @media (max-width: 1024px) {
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-header h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+
+    {% endblock %}

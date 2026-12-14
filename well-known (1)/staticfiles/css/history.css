@@ -1,0 +1,84 @@
+.heading-title {
+    text-align: center;
+    color: #0F4796;
+    padding: 30px 0;
+    font-size: 20px;
+}
+
+.divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 10px 0;
+}
+
+.divider .line {
+    flex: 1;
+    width: 30px;
+    height: 2px;
+    background-color: #2A78E6;
+    ;
+}
+
+.star-icon {
+    color: #0F4796;
+    font-size: 22px;
+}
+
+.banner-container {
+    width: 100%;
+    overflow: hidden;
+}
+
+.banner-img {
+    width: 100%;
+    height: 380px;
+    object-fit: cover;
+}
+
+/* Middle section */
+.history-container {
+    padding: 0px 0;
+}
+
+.history-section h2 {
+    font-weight: 700;
+}
+
+/* Bottom paragraph */
+.history-bottom {
+    padding: 40px 0 80px;
+}
+
+.history-bottom p {
+    max-width: 800px;
+    margin: auto;
+    color: #6c757d;
+    font-size: 18px;
+}
+
+.views-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 25px;
+    font-weight: 700;
+    color: #2C79E6;
+    /* text color */
+    margin-top: 40px;
+    margin-bottom: 10px;
+}
+
+/* Icon styling */
+.views-icon {
+    font-size: 32px;
+    color: #2C79E6;
+}
+
+.about-content {
+    font-size: 19px;
+    line-height: 31px;
+    color: #2c79e6;
+
+}

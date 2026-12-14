@@ -1,0 +1,844 @@
+{% extends 'index.html' %}
+{% load static %}
+
+
+{% block extra_css %}
+<title>Traditional Wooden Oil Ghani Machine | Nikam Engineering </title> 
+<meta name="description" content="Explore the history of wooden oil Ghani machines in India, from traditional Lakdi Ghani oil extraction to modern cold press technology by Nikam Engineering."> 
+<link rel="canonical" href="https://nikamengineering.com/history-wooden-oil-ghani-machine/"> 
+<link rel="stylesheet" href="{% static 'css/about.css' %}">
+{% endblock %}
+
+{% block content %}
+<style>
+    /* ================= GLOBAL STYLES ================= */
+    * {
+        font-family: 'Poppins', sans-serif;
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        background: #f8f9fa;
+        overflow-x: hidden;
+    }
+
+    /* ================= HERO BANNER ================= */
+ .hero-section {
+        height: 300px;
+        background: linear-gradient(135deg, #2c3e50, #3498db);
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+    }
+
+    .hero-section::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url('https://demonikam.puvsoft.in/static/gallery/admin-ajax%20(38).webp') center/cover;
+        opacity: 0.12;
+    }
+
+    .floating-circle {
+        position: absolute;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.05);
+        animation: float 15s infinite ease-in-out;
+    }
+
+    .circle-1 {
+        width: 350px;
+        height: 350px;
+        top: -100px;
+        right: -100px;
+        animation-delay: 0s;
+    }
+
+    .circle-2 {
+        width: 250px;
+        height: 250px;
+        bottom: -50px;
+        left: -50px;
+        animation-delay: 3s;
+    }
+
+    .circle-3 {
+        width: 150px;
+        height: 150px;
+        top: 50%;
+        left: 10%;
+        animation-delay: 6s;
+    }
+
+    @keyframes float {
+
+        0%,
+        100% {
+            transform: translateY(0) scale(1);
+        }
+
+        50% {
+            transform: translateY(-30px) scale(1.1);
+        }
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+        color: #fff;
+    }
+
+    .hero-content h1 {
+        font-size: 4.5rem;
+        font-weight: 800;
+        margin-bottom: 25px;
+        text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .hero-content p {
+        font-size: 1.4rem;
+        opacity: 0.95;
+        font-weight: 300;
+        max-width: 700px;
+        margin: 0 auto;
+        line-height: 1.8;
+    }
+
+    .hero-divider {
+        width: 120px;
+        height: 5px;
+        background: linear-gradient(90deg, transparent, #fff, transparent);
+        margin: 30px auto;
+    }
+
+    /* ================= INTRO SECTION ================= */
+    .intro-section {
+        padding: 100px 0;
+        background: #ffffff;
+    }
+
+    .intro-card {
+        background: linear-gradient(145deg, #ffffff, #f8f9fa);
+        border-radius: 20px;
+        padding: 60px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+        border: 2px solid rgba(251, 176, 49, 0.1);
+        position: relative;
+    }
+
+    .intro-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 6px;
+        background: linear-gradient(90deg, #3498db, #2980b9, #fbb031);
+        background-size: 200% 100%;
+        animation: gradientShift 3s ease infinite;
+    }
+
+    @keyframes gradientShift {
+
+        0%,
+        100% {
+            background-position: 0% 50%;
+        }
+
+        50% {
+            background-position: 100% 50%;
+        }
+    }
+
+    .intro-card h2 {
+        font-size: 2rem;
+        color: #fbb031;
+        font-weight: 600;
+        margin-bottom: 30px;
+    }
+
+    .intro-card p {
+        font-size: 1.15rem;
+        line-height: 1.9;
+        color: #555;
+        margin-bottom: 20px;
+    }
+
+    .highlight-box {
+        background: linear-gradient(135deg, rgba(52, 152, 219, 0.1), rgba(41, 128, 185, 0.05));
+        border-left: 4px solid #fbb031;
+        padding: 25px 30px;
+        border-radius: 10px;
+        margin: 30px 0;
+    }
+
+    .highlight-box p {
+        font-size: 1.2rem;
+        font-weight: 600;
+        color: #2c3e50;
+        margin: 0;
+        font-style: italic;
+    }
+
+    /* ================= FEATURES SECTION ================= */
+    .features-section {
+        padding: 100px 0;
+        background: #ffffff;
+    }
+
+    .feature-card {
+        background: linear-gradient(145deg, #ffffff, #f8f9fa);
+        border-radius: 20px;
+        padding: 40px 35px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+        transition: all 0.4s;
+        border: 2px solid transparent;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .feature-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 5px;
+        background: linear-gradient(90deg, #3498db, #2980b9, #fbb031);
+        transform: scaleX(0);
+        transition: transform 0.4s;
+    }
+
+    .feature-card:hover::before {
+        transform: scaleX(1);
+    }
+
+    .feature-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 60px rgba(52, 152, 219, 0.2);
+        border-color: rgba(52, 152, 219, 0.3);
+    }
+
+    .feature-icon-box {
+        width: 80px;
+        height: 80px;
+        background: linear-gradient(135deg, rgba(52, 152, 219, 0.1), rgba(41, 128, 185, 0.05));
+        border-radius: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 25px;
+        transition: all 0.4s;
+    }
+
+    .feature-icon-box i {
+        font-size: 36px;
+        color: #3498db;
+        transition: transform 0.4s, color 0.4s;
+    }
+
+    .feature-card:hover .feature-icon-box {
+        background: linear-gradient(135deg, #3498db, #fbb031);
+    }
+
+    .feature-card:hover .feature-icon-box i {
+        color: #ffffff;
+        transform: scale(1.1) rotate(5deg);
+    }
+
+    .feature-card h4 {
+        font-size: 1.5rem;
+        color: #2c3e50;
+        font-weight: 700;
+        margin-bottom: 15px;
+    }
+
+    .feature-card p {
+        font-size: 1.05rem;
+        color: #7f8c8d;
+        line-height: 1.8;
+        margin: 0;
+    }
+
+    /* ================= GLOBAL SECTION ================= */
+    .global-section {
+        padding: 100px 0;
+        background: linear-gradient(135deg, #2c3e50, #fbb031);
+        color: #fff;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .global-section::before,
+    .global-section::after {
+        content: '';
+        position: absolute;
+        width: 400px;
+        height: 400px;
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 50%;
+    }
+
+    .global-section::before {
+        top: -150px;
+        left: -150px;
+    }
+
+    .global-section::after {
+        bottom: -150px;
+        right: -150px;
+    }
+
+    .global-content h2 {
+        font-size: 3rem;
+        font-weight: 700;
+        margin-bottom: 30px;
+    }
+
+    .global-content p {
+        font-size: 1.2rem;
+        max-width: 800px;
+        margin: 0 auto 40px;
+        line-height: 1.9;
+        opacity: 0.95;
+    }
+
+    .countries-list {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+    }
+
+    .country-badge {
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(10px);
+        padding: 12px 28px;
+        border-radius: 50px;
+        font-weight: 600;
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        transition: all 0.3s;
+    }
+
+    .country-badge:hover {
+        background: rgba(255, 255, 255, 0.25);
+        transform: translateY(-5px);
+    }
+
+
+
+    /* ================= WORKING PROCESS SECTION ================= */
+    @import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css');
+
+    .working-process-section {
+        padding: 60px 20px;
+        background: #fff;
+        text-align: center;
+    }
+
+    .process-steps {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .process-step {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 250px;
+        text-align: center;
+    }
+
+    .icon-circle {
+        position: relative;
+        margin-bottom: 20px;
+    }
+
+    .step-number {
+        position: absolute;
+        top: -12px;
+        left: -12px;
+        background: #eee;
+        color: #555;
+        font-weight: 700;
+        border-radius: 50%;
+        width: 24px;
+        height: 24px;
+        line-height: 24px;
+        font-size: 0.85rem;
+        border: 1px solid #ddd;
+        z-index: 2;
+        box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+    }
+
+    .icon-circle .icon {
+        width: 70px;
+        height: 70px;
+        border-radius: 50%;
+        border: 2px solid #eee;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 28px;
+        color: #222;
+        background: #fff;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+    }
+
+    .step-card {
+        background: #fff;
+        padding: 25px 20px;
+        border-radius: 6px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .step-card h3 {
+        margin: 0 0 8px 0;
+        font-weight: 700;
+        color: #fbb031;
+        font-size: 1.15rem;
+    }
+
+    .step-card p {
+        margin: 0;
+        font-size: 0.9rem;
+        color: #666;
+        line-height: 1.4;
+    }
+
+    .arrow {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        color: #ccc;
+        font-size: 22px;
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 992px) {
+        .hero-content h1 {
+            font-size: 3rem;
+        }
+
+        .intro-card {
+            padding: 40px 30px;
+        }
+
+        .timeline-item {
+            flex-direction: column !important;
+            align-items: center;
+        }
+
+        .timeline-icon {
+            margin: 20px 0;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .hero-content h1 {
+            font-size: 2.5rem;
+        }
+
+        .section-title h2,
+        .intro-card h2,
+        .global-content h2 {
+            font-size: 2rem;
+        }
+    }
+</style>
+
+<!-- ================= HERO BANNER ================= -->
+ <section class="hero-section">
+        <div class="floating-circle circle-1"></div>
+        <div class="floating-circle circle-2"></div>
+        <div class="floating-circle circle-3"></div>
+
+        <div class="container hero-content">
+            <h1>History</h1>
+            <div class="hero-divider"></div>
+            <p>Leading the way in cold press oil machinery with innovation, quality, and global excellence</p>
+        </div>
+    </section>
+
+<!-- ================= INTRO SECTION ================= -->
+<section class="intro-section py-5">
+    <div class="container">
+        <div class="intro-card bg-light rounded-4 shadow-lg p-4 p-md-5 border position-relative">
+
+            <div class="row align-items-center g-4">
+
+                <!-- Image -->
+                <div class="col-12 col-md-4 text-center">
+                    <img src="{% static 'images/nikamlogo.webp' %}"
+                         alt="Company Logo"
+                          loading="lazy"
+     decoding="async"
+                         class="img-fluid rounded-4 shadow-sm"
+                         style="max-width: 250px;">
+                </div>
+
+                <!-- Text -->
+                <div class="col-12 col-md-8 text-center text-md-start">
+                    <h2 class="mb-4 text-warning fw-semibold">
+                        Company History
+                    </h2>
+
+                    <p class="mb-3">
+                        The Wooden Oil Ghani, a traditional cold press oil machine, has been an integral part of Indian heritage for over 2,000 years. Traditionally crafted from durable hardwoods and powered by bullocks or manual effort, this slow and natural oil extraction process generates minimal heat. As a result, the oil retains its natural aroma, authentic taste, and essential nutritional values, in alignment with Ayurvedic principles that emphasize purity and health.
+                    </p>
+
+                    <p class="mb-4">
+                        Although industrialization caused a temporary decline in the use of wooden oil ghanis, the growing global demand for healthy, chemical-free, and cold-pressed oils has led to their revival. Modern wooden oil ghani machines now combine traditional techniques with advanced engineering, offering consistent output while preserving oil purity. This makes them a preferred choice for entrepreneurs, organic oil producers, and health-conscious consumers.
+                    </p>
+
+                    <!-- Highlight -->
+                    <div class="p-3 p-md-4 rounded-3 border-start border-4 border-warning bg-white">
+                        <p class="fw-semibold fst-italic mb-0">
+                            "We started with a small vision and grew through
+                            dedication, innovation, and trust."
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+
+
+<!-- ================= FEATURES SECTION ================= -->
+<section class="features-section">
+    <div class="container">
+        <div class="section-title">
+            <h2>What Sets Us Apart</h2>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon-box"><i class="fas fa-users-cog"></i></div>
+                    <h4>Customer Commitment</h4>
+                    <p>Strong focus on customer satisfaction with prompt services, maintenance support, and inventory of
+                        spare parts for easy repair. Skilled technicians guide clients through installation and
+                        operation.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon-box"><i class="fas fa-leaf"></i></div>
+                    <h4>Cold Press Technology</h4>
+                    <p>Continuously updating manufacturing processes while preserving traditional oil extraction methods
+                        to meet growing demand for high-quality cold-pressed oils.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon-box"><i class="fas fa-handshake"></i></div>
+                    <h4>Customized Solutions</h4>
+                    <p>Close collaboration with farmers, small-scale producers, and large businesses to provide
+                        customized solutions that match specific production needs.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="global-section">
+    <div class="container">
+        <div class="global-content">
+            <h2>Expanding Global Reach</h2>
+        </div>
+    </div>
+</section>
+<section class="working-process-section">
+    <div class="container">
+        <div class="section-title">
+            <h2>Our Journey</h2>
+        </div>
+
+        <div class="process-steps"> <!-- Step 1 -->
+            <div class="process-step">
+                <div class="icon-circle"> <span class="step-number">1</span>
+                    <div class="icon"> <i class="fas fa-industry"></i> </div>
+                </div>
+                <div class="step-card">
+                    <h3>Traditional Excellence</h3>
+                    <p>Nikam Engineering specializes in manufacturing traditional wooden oil ghani machines, which are
+                        widely known for their ability to extract pure and natural oils using cold-press techniques.
+                        These machines operate on a slow rotational mechanism that prevents excessive heat generation.
+                    </p>
+                </div>
+            </div> <!-- Arrow 1 -->
+            <div class="arrow arrow-1"> <i class="fas fa-arrow-right"></i> </div> <!-- Step 2 -->
+            <div class="process-step">
+                <div class="icon-circle"> <span class="step-number">2</span>
+                    <div class="icon"> <i class="fas fa-cogs"></i> </div>
+                </div>
+                <div class="step-card">
+                    <h3>ISO Certification</h3>
+                    <p>Achieved ISO 9001:2015 certification and approval from the Khadi and Village Industries
+                        Commission, demonstrating our commitment to quality standards and excellence in manufacturing.
+                    </p>
+                </div>
+            </div> <!-- Arrow 2 -->
+            <div class="arrow arrow-2"> <i class="fas fa-arrow-right"></i> </div> <!-- Step 3 -->
+            <div class="process-step">
+                <div class="icon-circle"> <span class="step-number">3</span>
+                    <div class="icon"> <i class="fas fa-fire"></i> </div>
+                </div>
+                <div class="step-card">
+                    <h3>Wide Application Range</h3>
+                    <p> These machines are designed to crush a wide range of oil seeds, including groundnut, sesame,
+                        coconut, almond, walnut, peanut, safflower, sunflower, mustard, and flaxseed. The wooden
+                        construction plays a crucial role in maintaining authenticity by reducing contamination. </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<style>
+    /* FontAwesome required */
+    @import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css');
+
+    .working-process-section {
+        padding: 60px 20px;
+        background: #fff;
+        font-family: Arial, sans-serif;
+        text-align: center;
+    }
+
+    .working-process-section .section-header h2 {
+        font-weight: 700;
+        font-size: 2.5rem;
+        margin-bottom: 5px;
+        color: #222;
+    }
+
+    .working-process-section .section-header h4 {
+        font-weight: 600;
+        color: #fbb003;
+        font-size: 1.1rem;
+        margin-bottom: 20px;
+        position: relative;
+    }
+
+    .working-process-section .section-header h4::before,
+    .working-process-section .section-header h4::after {
+        content: "";
+        width: 60px;
+        height: 2px;
+        background: #fbb003;
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+    }
+
+    .working-process-section .section-header h4::before {
+        left: -70px;
+    }
+
+    .working-process-section .section-header h4::after {
+        right: -70px;
+    }
+
+    .working-process-section .section-header p {
+        color: #777;
+        max-width: 650px;
+        margin: 0 auto 50px;
+        font-size: 1rem;
+        line-height: 1.5;
+    }
+
+    /* Flex container for steps and arrows */
+    .process-steps {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: nowrap;
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    /* Each step */
+    .process-step {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 350px;
+        position: relative;
+        text-align: center;
+    }
+
+    /* Number circle and icon container */
+    .icon-circle {
+        position: relative;
+        margin-bottom: 20px;
+    }
+
+    .step-number {
+        position: absolute;
+        top: -12px;
+        left: -12px;
+        background: #eee;
+        color: #555;
+        font-weight: 700;
+        border-radius: 50%;
+        width: 24px;
+        height: 24px;
+        line-height: 24px;
+        font-size: 0.85rem;
+        border: 1px solid #ddd;
+        z-index: 2;
+        box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+    }
+
+    .icon-circle .icon {
+        width: 70px;
+        height: 70px;
+        border-radius: 50%;
+        border: 2px solid #eee;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 28px;
+        color: #222;
+        background: #fff;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+    }
+
+    /* Step card */
+    .step-card {
+        background: #fff;
+        padding: 25px 20px;
+        border-radius: 6px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        flex-grow: 1;
+        min-height: 130px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .step-card h3 {
+        margin: 0 0 8px 0;
+        font-weight: 700;
+        color: #fbb031;
+        font-size: 1.15rem;
+    }
+
+    .step-card h5 {
+        margin: 0 0 12px 0;
+        color: #fbb003;
+        font-weight: 700;
+        font-size: 18px;
+        font-style: normal;
+    }
+
+    /* Description */
+    .step-card p {
+        margin: 0;
+        text-align: justify;
+        font-size: 1.1rem;
+        color: #7f8c8d;
+
+    }
+
+    /* Arrows between steps */
+    .arrow {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        color: #ccc;
+        font-size: 22px;
+        user-select: none;
+        flex-shrink: 0;
+    }
+
+    @media (max-width: 992px) {
+        .process-steps {
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .arrow {
+            display: none;
+        }
+
+        .process-step {
+            width: 80%;
+            max-width: 320px;
+            margin-bottom: 30px;
+        }
+    }
+
+    .section-title {
+        text-align: center;
+        margin-bottom: 80px;
+    }
+
+    .section-title h2 {
+        font-size: 2rem;
+        font-weight: 600;
+        color: #299ce7;
+        position: relative;
+        display: inline-block;
+        padding-bottom: 20px;
+    }
+
+    .section-title h2::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 100px;
+        height: 4px;
+        background: linear-gradient(90deg, #f0bd66, #fbb031);
+    }
+</style>
+<section class="global-section">
+    <div class="container">
+        <div class="global-content">
+            <h2>Expanding Global Reach</h2>
+            <p>Driven by the rising global demand for pure and natural cold-pressed oils, Nikam Engineering Solutions has expanded its presence beyond India.</p>
+            <div class="countries-list">
+                <div class="country-badge">UAE</div>
+                <div class="country-badge">Italy</div>
+                <div class="country-badge">Oman</div>
+                <div class="country-badge">Netherlands</div>
+                <div class="country-badge">Kuwait</div>
+                <div class="country-badge">Africa</div>
+                <div class="country-badge">Russia</div>
+                <div class="country-badge">Uzbekistan</div>
+                <div class="country-badge">Thailand</div>
+                <div class="country-badge">Yaman</div>
+                <div class="country-badge">Nigeria</div>
+                <div class="country-badge">Muscat</div>
+                <div class="country-badge">Qatar</div>
+                <div class="country-badge">All Over India</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+{% endblock %}

@@ -1,0 +1,4 @@
+Django==3.2.25
+asgiref==3.3.4
+sqlparse==0.4.4
+pytz
