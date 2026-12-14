@@ -1,0 +1,28 @@
+{% extends 'index.html' %}
+
+{% block title %}<title>Page Not Found | Nikam Engineering</title>{% endblock %}
+
+{% block meta %}
+<meta name="robots" content="noindex, follow">
+{% endblock %}
+
+{% block content %}
+
+<section class="container text-center" style="padding: 80px 15px;">
+
+    <h1>Sorry, this page was not found</h1>
+
+    <p style="max-width: 600px; margin: 15px auto 30px;">
+        The link may be old or typed wrong. Try one of these pages:
+    </p>
+
+    <p>
+        <a href="/" class="btn btn-dark m-2">Home</a>
+        <a href="/oil-ghani-machine/" class="btn btn-dark m-2">Oil Ghani Machine</a>
+        <a href="/blog/" class="btn btn-dark m-2">Blog</a>
+        <a href="/contact/" class="btn btn-dark m-2">Contact Us</a>
+    </p>
+
+</section>
+
+{% endblock %}

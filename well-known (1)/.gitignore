@@ -1,0 +1,5 @@
+stderr.log
+*.log
+__pycache__/
+*.pyc
+*.zip
