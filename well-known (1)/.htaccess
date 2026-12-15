@@ -28,9 +28,9 @@ PassengerPython "/home/puvsczhq/virtualenv/nikamengineering.com/3.6/bin/python"
 # 301 REDIRECTS
 # ==========================================================
 
-Redirect 301 /lakdi-ghani-machine-price-in-maharashtra/ https://nikamengineering.com/wooden-ghani-machine-price/
+Redirect 301 /lakdi-ghani-machine-price-in-maharashtra/ https://nikamengineering.com/lakdi-ghana-machine-price-maharashtra/
 
-Redirect 301 /lakdi-ghani-machine-price-in-maharashtra-what-you-need-to-know-before-you-buy/ https://nikamengineering.com/wooden-ghani-machine-price/
+Redirect 301 /lakdi-ghani-machine-price-in-maharashtra-what-you-need-to-know-before-you-buy/ https://nikamengineering.com/lakdi-ghana-machine-price-maharashtra/
 
 Redirect 301 /wooden-ghani-machine-price/ https://nikamengineering.com/oil-ghani-machine-price-in-india/
 
@@ -42,6 +42,9 @@ Redirect 301 /how-to-start-a-profitable-cold-pressed-oil-business-in-idea/ https
 Redirect 301 /how-to-start-a-profitable-cold-pressed-oil-company/ https://nikamengineering.com/how-to-start-a-profitable-cold-pressed-oil-business-in-india/
 
 Redirect 301 /objectives/ https://nikamengineering.com/objective/
+
+# Old WordPress category address -> the post itself (one hop)
+RedirectMatch 301 ^/uncategorized/([^/]+)/?$ https://nikamengineering.com/$1/
 
 Redirect 301 /company/ https://nikamengineering.com/about-us-oil-extraction-machine/
 # ==========================================================
